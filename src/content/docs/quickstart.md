@@ -41,10 +41,27 @@ Base URL: `https://api.connect.quid.li`
 Resolve a social handle to its wallet addresses:
 
 ```bash
-curl -X POST https://api.connect.quid.li/v1/lookup \
+curl -X POST https://api.connect.quid.li/lookup \
   -H "Content-Type: application/json" \
   -H "x-api-key: $CONNECT_API_KEY" \
   -d '{
+    "recipients": [
+      { "type": "twitter", "username": "quidli" }
+    ]
+  }'
+```
+
+Send a payout to a handle:
+
+```bash
+curl -X POST https://api.connect.quid.li/drop \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $CONNECT_API_KEY" \
+  -d '{
+    "chainId": 8453,
+    "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+    "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amountInWeiPerRecipient": "1000000",
     "recipients": [
       { "type": "twitter", "username": "quidli" }
     ]

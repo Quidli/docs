@@ -26,6 +26,22 @@ Connect supports Ethereum Attestation Service (EAS) trust attestations on Base s
 
 Pass `trustFilter` on `connect_drop` / `POST /drop` to enforce your trust graph automatically:
 
+```json
+{
+  "chainId": 8453,
+  "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+  "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "amountInWeiPerRecipient": "1000000",
+  "trustFilter": {
+    "mode": "skip",
+    "context": "team:quidli"
+  },
+  "recipients": [
+    { "type": "twitter", "username": "quidli" }
+  ]
+}
+```
+
 - `mode: "skip"` pays only the recipients who have an active depth-1 trust attestation and skips the rest.
 - `mode: "require"` fails the entire payout if any recipient is outside your trust graph.
 

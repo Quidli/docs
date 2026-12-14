@@ -26,4 +26,34 @@ Every recipient object takes `type` plus **exactly one** of `id` or `username` (
 
 Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `linkedin`, `email`, `phone`, `slack`.
 
+### Example request (`curl`)
+
+```bash
+curl -X POST https://api.connect.quid.li/lookup \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $CONNECT_API_KEY" \
+  -d '{
+    "recipients": [
+      { "type": "twitter", "username": "quidli" },
+      { "type": "github", "username": "octocat" }
+    ]
+  }'
+```
+
+### Example request (JavaScript)
+
+```js
+const res = await fetch('https://api.connect.quid.li/lookup', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'x-api-key': process.env.CONNECT_API_KEY,
+  },
+  body: JSON.stringify({
+    recipients: [{ type: 'twitter', username: 'quidli' }],
+  }),
+});
+const data = await res.json();
+```
+
 > **Tip:** Key your own records on stable platform IDs (`id`) whenever possible, since usernames and handles can change over time.

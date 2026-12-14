@@ -12,6 +12,47 @@ Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backen
 3. **Check reputation or trust (recommended for unknown handles):** Call `connect_scores_batch` or `connect_trust_check`, or pass `trustFilter` directly on the payout call.
 4. **Execute with idempotency:** Always pass a fresh UUID as `idempotencyKey`. If the endpoint returns HTTP `202` (recipients still provisioning), retry with the **same** `idempotencyKey`.
 
+## Example: send tokens to a handle (`POST /drop`)
+
+```bash
+curl -X POST https://api.connect.quid.li/drop \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $CONNECT_API_KEY" \
+  -d '{
+    "chainId": 8453,
+    "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+    "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "amountInWeiPerRecipient": "1000000",
+    "trustFilter": {
+      "mode": "skip",
+      "context": "team:quidli"
+    },
+    "recipients": [
+      { "type": "farcaster", "username": "alice" },
+      { "type": "twitter", "username": "quidli" }
+    ]
+  }'
+```
+
+### Example: send a native token
+
+Omit `tokenContract` (or set it to `null`) to send the chain's native gas currency:
+
+```bash
+curl -X POST https://api.connect.quid.li/drop \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $CONNECT_API_KEY" \
+  -d '{
+    "chainId": 1399811149,
+    "idempotencyKey": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+    "tokenContract": null,
+    "amountInWeiPerRecipient": "10000000",
+    "recipients": [
+      { "type": "twitter", "username": "quidli" }
+    ]
+  }'
+```
+
 ## Platform & token rules
 
 - **Native tokens:** Omit `tokenContract` or set it to `null`. Never pass the zero address (`0x000...000`).
