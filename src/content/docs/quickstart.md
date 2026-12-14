@@ -1,0 +1,61 @@
+---
+title: Quickstart
+description: Get an API key, resolve a handle, and send your first payout in minutes.
+---
+
+## 1. Create your Connect account and API key
+
+1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Telegram, Discord, email, phone, or a wallet.
+2. Open the profile menu and click **Enable API access** (or visit **Payouts** to enable access).
+3. Copy your `QC_...` API key and store it safely as `CONNECT_API_KEY`.
+
+Read-only lookups (`connect_lookup`, `connect_get_chains`, `connect_scores_*`, `connect_trust_check`) work without an API key under a shared anonymous quota. Authenticated endpoints (balances, payouts, trust writes) require `x-api-key`.
+
+## 2. Connect via MCP (fastest for AI agents)
+
+Add Quidli Connect to your MCP client (`mcp_config.json`, Claude Desktop, or Cursor):
+
+```json
+{
+  "mcpServers": {
+    "quidli-connect": {
+      "url": "https://mcp.connect.quid.li",
+      "headers": {
+        "x-api-key": "<your-connect-api-key>"
+      }
+    }
+  }
+}
+```
+
+Or run the official stdio server locally:
+
+```bash
+CONNECT_API_KEY=QC_... npx -y @quidli/connect-mcp
+```
+
+## 3. Or call the REST API directly
+
+Base URL: `https://api.connect.quid.li`
+
+Resolve a social handle to its wallet addresses:
+
+```bash
+curl -X POST https://api.connect.quid.li/v1/lookup \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $CONNECT_API_KEY" \
+  -d '{
+    "recipients": [
+      { "type": "twitter", "username": "quidli" }
+    ]
+  }'
+```
+
+## 4. Fund your agent wallet and send a payout
+
+1. Go to **Payouts** at [connect.quidli.xyz/autosend](https://connect.quidli.xyz/autosend).
+2. Toggle **Enable Payouts** on.
+3. Add funds (tokens + gas) to your **Agent wallet**, or configure a **Spending cap** on your own external wallet.
+4. Send a payout using `connect_drop` (MCP) or `POST /drop` (REST).
+
+See the [Payouts & Agent Wallet](/guides/payouts/) guide for full details.

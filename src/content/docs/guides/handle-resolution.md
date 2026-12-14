@@ -1,0 +1,29 @@
+---
+title: Handle Resolution
+description: Resolve social handles to EVM and Solana wallets cleanly without creating unnecessary accounts.
+---
+
+Connect provides two lookup modes depending on whether you are inspecting a profile or preparing to send a payout.
+
+## Passive lookup (`connect_lookup_exposed`)
+
+Use `connect_lookup_exposed` when you only want to inspect publicly exposed profiles and linked accounts. It **does not** provision new wallets.
+
+- Best for directory lookups, displaying linked handles, or checking if a user already has a public Connect profile.
+- An unexposed social account (such as a private Telegram handle) may return `profile: null` here even if it resolves on `connect_lookup`.
+
+## Payout resolution (`connect_lookup`)
+
+Use `connect_lookup` when you need a payout address. If the recipient does not have a Connect wallet yet, `connect_lookup` provisions one so you can pay them immediately.
+
+### Recipient schema
+
+Every recipient object takes `type` plus **exactly one** of `id` or `username` (`slack` accepts `id` only):
+
+```json
+{ "type": "twitter", "username": "quidli" }
+```
+
+Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `linkedin`, `email`, `phone`, `slack`.
+
+> **Tip:** Key your own records on stable platform IDs (`id`) whenever possible, since usernames and handles can change over time.

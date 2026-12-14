@@ -1,0 +1,33 @@
+---
+title: Quidli Connect Docs
+description: Open agentic payments, built on social identity. Resolve any handle to a wallet, check social reputation, and send tokens or NFTs across 12 chains.
+template: splash
+hero:
+  tagline: Turn any handle into the wallet its owner chose, check social reputation, and let agents pay people across 12 chains.
+  actions:
+    - text: Quickstart
+      link: /quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: Get API key
+      link: https://connect.quidli.xyz/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Pay by handle" icon="rocket">
+    Resolve X, GitHub, Telegram, Discord, Farcaster, LinkedIn, email, or phone handles to EVM or Solana wallets. Recipients do not need to sign up first.
+  </Card>
+  <Card title="MCP server ready" icon="puzzle">
+    Connect Claude, Cursor, or any MCP-compatible agent directly to <code>https://mcp.connect.quid.li</code> or run <code>@quidli/connect-mcp</code> locally.
+  </Card>
+  <Card title="12 mainnet chains" icon="random">
+    Send native tokens, ERC-20s, SPL tokens, or NFTs across EVM chains and Solana through one API.
+  </Card>
+  <Card title="Social reputation & trust" icon="approve-check">
+    Verify who is on the other end of a handle before paying, using social reputation signals and onchain EAS trust graphs.
+  </Card>
+</CardGrid>
