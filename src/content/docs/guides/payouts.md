@@ -3,7 +3,9 @@ title: Payouts & Agent Wallet
 description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle across 12 chains.
 ---
 
-Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send tokens or NFTs directly to social handles or wallet addresses from your **Agent wallet** (or a delegated external wallet).
+Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet** (or a delegated external wallet).
+
+Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spending caps, recipient allowlists, and expiry). This works for open social payouts (X, GitHub, Farcaster, Bluesky, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
 
 ## Recommended payout workflow
 

@@ -26,6 +26,9 @@ Every recipient object takes `type` plus **exactly one** of `id` or `username` (
 
 Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky`, `lens`, `linkedin`, `email`, `phone`, `slack`.
 
+- **Public handles** (`twitter`, `github`, `farcaster`, `bluesky`, `lens`, `telegram`, `linkedin`, `email`, `phone`): resolve anyone openly across the internet.
+- **Workspace & community IDs** (`slack`, `discord`): ideal for internal team bots and community agents that already know members by Slack or Discord ID and want to pay teammates or contributors directly without collecting wallet addresses.
+
 ### Example request (`curl`)
 
 ```bash
