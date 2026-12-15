@@ -18,14 +18,14 @@ curl https://api.connect.quid.li/me \
   -H "x-api-key: $CONNECT_API_KEY"
 ```
 
-Create or rotate your key anytime at [connect.quidli.xyz/dashboard](https://connect.quidli.xyz/dashboard).
+Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
 
 ## Interactive OpenAPI Explorer
 
 Browse every route, request schema, and response model in the live OpenAPI explorer:
 
-- **Interactive Swagger UI:** [connect.quidli.xyz/docs](https://connect.quidli.xyz/docs)
-- **OpenAPI JSON:** `https://connect.quidli.xyz/api/openapi`
+- **Interactive API Explorer:** [docs.quidli.xyz/api/](https://docs.quidli.xyz/api/)
+- **OpenAPI JSON:** `https://docs.quidli.xyz/openapi.json`
 
 ## Core endpoint groups
 

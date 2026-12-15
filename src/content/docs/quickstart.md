@@ -70,7 +70,7 @@ curl -X POST https://api.connect.quid.li/drop \
 
 ## 4. Fund your agent wallet and send a payout
 
-1. Go to **Payouts** at [connect.quidli.xyz/autosend](https://connect.quidli.xyz/autosend).
+1. Go to **Payouts** at [connect.quidli.xyz/payouts](https://connect.quidli.xyz/payouts).
 2. Toggle **Enable Payouts** on.
 3. Add funds (tokens + gas) to your **Agent wallet**, or configure a **Spending cap** on your own external wallet.
 4. Send a payout using `connect_drop` (MCP) or `POST /drop` (REST).
