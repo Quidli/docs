@@ -16,7 +16,7 @@ Even if an agent misbehaves or is prompt-injected, onchain EIP-7702 limits stric
 
 ## Setup & usage
 
-1. Open [connect.quidli.xyz/autosend?t=delegations](https://connect.quidli.xyz/autosend?t=delegations).
+1. Open [connect.quidli.xyz/payouts?t=delegations](https://connect.quidli.xyz/payouts?t=delegations).
 2. Click **New spending cap**, choose your chain and limits, and sign with your wallet.
 3. Pass the resulting `delegationId` to `POST /drop` (or omit `delegationId` when you only have one active cap on that chain).
 

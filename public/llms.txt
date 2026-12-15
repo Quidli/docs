@@ -4,9 +4,9 @@
 
 ## URLs
 - Docs: https://docs.quidli.xyz
-- Web App (Manage account, API keys, Payouts): https://connect.quidli.xyz
+- Web App (Manage account, API keys, Payouts): https://connect.quidli.xyz/developers
 - REST API: https://api.connect.quid.li
-- Interactive OpenAPI: https://connect.quidli.xyz/docs
+- Interactive OpenAPI: https://docs.quidli.xyz/api/
 - Remote MCP Server: https://mcp.connect.quid.li
 - Local MCP Package: npx -y @quidli/connect-mcp
 - Marketing Site: https://quidli.xyz
