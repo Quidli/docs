@@ -1,6 +1,6 @@
 # Quidli Connect
 
-> Open agentic payments, built on social identity. Turn any handle (X, GitHub, Telegram, Discord, Farcaster, LinkedIn, email, phone) into the EVM or Solana wallet its owner chose, check social reputation, and send tokens or NFTs across 12 chains.
+> Open agentic payments, built on social identity. Turn any handle (X, GitHub, Telegram, Discord, Farcaster, Bluesky, Lens, LinkedIn, email, phone) into the EVM or Solana wallet its owner chose, check social reputation, and send tokens or NFTs across 12 chains.
 
 ## URLs
 - Docs: https://docs.quidli.xyz

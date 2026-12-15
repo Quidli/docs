@@ -24,7 +24,7 @@ Every recipient object takes `type` plus **exactly one** of `id` or `username` (
 { "type": "twitter", "username": "quidli" }
 ```
 
-Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `linkedin`, `email`, `phone`, `slack`.
+Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky`, `lens`, `linkedin`, `email`, `phone`, `slack`.
 
 ### Example request (`curl`)
 
