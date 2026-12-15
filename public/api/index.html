@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="dark-mode">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive API Explorer | Quidli Docs</title>
+    <meta
+      name="description"
+      content="Interactive OpenAPI explorer for the Quidli Connect API: handle resolution, social reputation, trust graphs, and payouts across 12 chains."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root,
+      .dark-mode {
+        --scalar-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --scalar-font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --scalar-color-1: #f6f4ef;
+        --scalar-color-2: rgba(246, 244, 239, 0.72);
+        --scalar-color-3: rgba(246, 244, 239, 0.48);
+        --scalar-color-accent: #5b74ff;
+        --scalar-background-1: #0f1124;
+        --scalar-background-2: #151833;
+        --scalar-background-3: #1b1f40;
+        --scalar-background-accent: rgba(20, 51, 255, 0.14);
+        --scalar-border-color: rgba(246, 244, 239, 0.1);
+        --scalar-sidebar-background-1: #0c0e1e;
+        --scalar-sidebar-color-1: #f6f4ef;
+        --scalar-sidebar-color-2: rgba(246, 244, 239, 0.68);
+        --scalar-sidebar-border-color: rgba(246, 244, 239, 0.08);
+        --scalar-sidebar-item-hover-background: rgba(246, 244, 239, 0.05);
+        --scalar-sidebar-item-active-background: rgba(20, 51, 255, 0.16);
+        --scalar-sidebar-color-active: #8aa0ff;
+        --scalar-custom-header-height: 44px;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0f1124;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      .quidli-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #0c0e1e;
+        border-bottom: 1px solid rgba(246, 244, 239, 0.08);
+        font-size: 13px;
+      }
+
+      .quidli-topbar a {
+        color: rgba(246, 244, 239, 0.8);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+
+      .quidli-topbar a:hover {
+        color: #f6f4ef;
+      }
+
+      .quidli-topbar-links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="quidli-topbar">
+      <a href="/">&larr; Quidli Docs</a>
+      <nav class="quidli-topbar-links">
+        <a href="/openapi.json" target="_blank" rel="noopener noreferrer">OpenAPI JSON</a>
+        <a href="https://connect.quidli.xyz/developers" target="_blank" rel="noopener noreferrer">API keys &nearr;</a>
+      </nav>
+    </header>
+    <div id="scalar-root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+    <script>
+      Scalar.createApiReference('#scalar-root', {
+        url: '/openapi.json',
+        darkMode: true,
+        hideModels: true,
+        hideClientButton: true,
+        showSidebar: true,
+        defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
+      });
+    </script>
+  </body>
+</html>
