@@ -1,33 +1,44 @@
 ---
 title: Quidli Connect Docs
-description: Open agentic payments, built on social identity. Resolve any handle to a wallet, check social reputation, and send tokens or NFTs across 12 chains.
-template: splash
-hero:
-  tagline: Turn any handle into the wallet its owner chose, check social reputation, and let agents pay people across 12 chains.
-  actions:
-    - text: Quickstart
-      link: /quickstart/
-      icon: right-arrow
-      variant: primary
-    - text: Get API key
-      link: https://connect.quidli.xyz/developers
-      icon: external
-      variant: minimal
+description: Resolve social handles to wallets, check social reputation, and send agentic payouts across 12 chains.
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
-<CardGrid stagger>
-  <Card title="Pay by handle" icon="rocket">
-    Resolve X, GitHub, Telegram, Discord, Farcaster, LinkedIn, email, or phone handles to EVM or Solana wallets. Recipients do not need to sign up first.
-  </Card>
-  <Card title="MCP server ready" icon="puzzle">
-    Connect Claude, Cursor, or any MCP-compatible agent directly to <code>https://mcp.connect.quid.li</code> or run <code>@quidli/connect-mcp</code> locally.
-  </Card>
-  <Card title="Scoped wallets on 12 chains" icon="random">
-    Send tokens or NFTs across EVM chains and Solana from an isolated Agent wallet or EIP-7702 spending cap. Agents use revocable API keys and never hold private keys.
-  </Card>
-  <Card title="Social reputation & trust" icon="approve-check">
-    Verify who is on the other end of a handle before paying, using social reputation signals and onchain EAS trust graphs.
-  </Card>
+Quidli Connect turns any social handle (X, GitHub, Telegram, Discord, Farcaster, Lens, LinkedIn, email, or phone) into the EVM or Solana wallet its owner chose, exposes social reputation and onchain trust signals, and lets agents send payouts across 12 chains using scoped, revocable API keys.
+
+## Start here
+
+<CardGrid>
+  <LinkCard
+    title="Quickstart"
+    description="Create a scoped API key and make your first handle lookup or payout in 2 minutes."
+    href="/quickstart/"
+  />
+  <LinkCard
+    title="MCP Server"
+    description="Connect Claude, Cursor, Codex, or any MCP client to https://mcp.connect.quid.li."
+    href="/guides/mcp/"
+  />
+  <LinkCard
+    title="REST API Reference"
+    description="Base URL, authentication, x402 pay-per-request, and core endpoint groups."
+    href="/reference/rest-api/"
+  />
+  <LinkCard
+    title="Interactive API Explorer"
+    description="Browse every OpenAPI schema and test live requests against api.connect.quid.li."
+    href="/api/"
+  />
 </CardGrid>
+
+## Endpoints & links
+
+| Surface | URL |
+| :--- | :--- |
+| **API keys & dashboard** | [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers) |
+| **REST API** | `https://api.connect.quid.li` |
+| **Remote MCP server** | `https://mcp.connect.quid.li` |
+| **Local MCP package** | `npx -y @quidli/connect-mcp` |
+| **OpenAPI JSON** | [docs.quidli.xyz/openapi.json](/openapi.json) |
+| **LLM index** | [docs.quidli.xyz/llms.txt](/llms.txt) |
