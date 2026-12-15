@@ -35,7 +35,7 @@ Browse every route, request schema, and response model in the live OpenAPI explo
 
 | Area | Capabilities |
 | :--- | :--- |
-| **Resolution** | Resolve social handles (`twitter`, `github`, `telegram`, `discord`, `farcaster`, `linkedin`, `email`, `phone`, `slack`) to EVM and Solana wallets. |
+| **Resolution** | Resolve social handles (`twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky`, `lens`, `linkedin`, `email`, `phone`, `slack`) to EVM and Solana wallets. |
 | **Social reputation** | Fetch reputation signals by username, by social account, or in batch. |
 | **Payouts (`/drop`)** | Check balances, send native tokens, ERC-20s, SPL tokens, or NFTs, and inspect payout history. |
 | **Spending caps** | Create, list, and revoke EIP-7702 delegations for external EVM wallets. |
