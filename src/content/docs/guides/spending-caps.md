@@ -3,7 +3,9 @@ title: Spending Caps (Delegations)
 description: Let agents send directly from your external EVM wallet with EIP-7702 spending limits.
 ---
 
-If you prefer not to pre-fund the built-in **Agent wallet**, you can authorize Connect to send directly from your own external EVM wallet using **Spending caps** (EIP-7702 delegations).
+Autonomous agents should never hold raw private keys. With Connect, agents authenticate using a revocable API key against either an isolated **Agent wallet** (pre-funded budget) or an onchain **Spending cap** (EIP-7702 delegation) on your own external EVM wallet.
+
+Even if an agent misbehaves or is prompt-injected, onchain EIP-7702 limits strictly bound the blast radius by chain, token, amount, recipient, and expiry.
 
 ## What you can restrict per spending cap
 

@@ -24,6 +24,7 @@
 - Supported Chains: https://docs.quidli.xyz/reference/chains/
 
 ## Quick Agent Rules
+- Security model: agents authenticate with a revocable API key (`x-api-key`) against an isolated Agent wallet or EIP-7702 spending cap and never hold raw private keys.
 - Pass `x-api-key` header (or `CONNECT_API_KEY` env var) for authenticated tools: `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_trust_create`, `connect_trust_revoke`.
 - Use `connect_lookup_exposed` for passive inspection; use `connect_lookup` only when payout addresses are needed.
 - Always call `connect_drop_balance` before `connect_drop`, and pass a fresh UUID as `idempotencyKey`.
