@@ -3,6 +3,10 @@ title: REST API Reference
 description: Endpoints, authentication headers, and interactive OpenAPI specification for Quidli Connect.
 ---
 
+:::tip[Try it live]
+Browse every route, schema, and test requests against `api.connect.quid.li` in the [Interactive API Explorer](/api/) (or fetch the raw [OpenAPI JSON](/openapi.json)).
+:::
+
 ## Base URL
 
 ```text
