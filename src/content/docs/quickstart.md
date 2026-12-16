@@ -6,7 +6,7 @@ description: Get an API key, resolve a handle, and send your first payout in min
 ## 1. Create your Connect account and API key
 
 1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Telegram, Discord, email, phone, or a wallet.
-2. Open the profile menu and click **Enable API access** (or visit **Payouts** to enable access).
+2. Open the profile menu and click **Enable API access**, or create a key on the [Developers page](https://connect.quidli.xyz/developers).
 3. Copy your `QC_...` API key and store it safely as `CONNECT_API_KEY`.
 
 Read-only lookups (`connect_lookup`, `connect_get_chains`, `connect_scores_*`, `connect_trust_check`) work without an API key under a shared anonymous quota. Authenticated endpoints (balances, payouts, trust writes) require `x-api-key`.
@@ -70,9 +70,9 @@ curl -X POST https://api.connect.quid.li/drop \
 
 ## 4. Fund your agent wallet and send a payout
 
-1. Go to **Payouts** at [connect.quidli.xyz/payouts](https://connect.quidli.xyz/payouts).
-2. Toggle **Enable Payouts** on.
-3. Add funds (tokens + gas) to your **Agent wallet**, or configure a **Spending cap** on your own external wallet.
+1. Go to the **Agents** page at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
+2. Turn on **Payments**.
+3. Click **Add funds** on your **Agent wallet** (tokens plus gas). On chains that Payments does not cover, add **Onchain rules** instead.
 4. Send a payout using `connect_drop` (MCP) or `POST /drop` (REST).
 
-See the [Payouts & Agent Wallet](/guides/payouts/) guide for full details.
+See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.

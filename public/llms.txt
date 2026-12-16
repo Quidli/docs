@@ -4,7 +4,7 @@
 
 ## URLs
 - Docs: https://docs.quidli.xyz
-- Web App (Manage account, API keys, Payouts): https://connect.quidli.xyz/developers
+- Web App: API keys at https://connect.quidli.xyz/developers; Agent wallet, Payments, Trust and Onchain rules at https://connect.quidli.xyz/agents
 - REST API: https://api.connect.quid.li
 - Interactive OpenAPI: https://docs.quidli.xyz/api/
 - Remote MCP Server: https://mcp.connect.quid.li
@@ -16,15 +16,15 @@
 - Accounts & Wallets: https://docs.quidli.xyz/concepts/accounts-and-wallets/
 - MCP Server: https://docs.quidli.xyz/guides/mcp/
 - Handle Resolution: https://docs.quidli.xyz/guides/handle-resolution/
-- Payouts & Agent Wallet: https://docs.quidli.xyz/guides/payouts/
-- Spending Caps (EIP-7702 Delegations): https://docs.quidli.xyz/guides/spending-caps/
+- Payments & Agent Wallet: https://docs.quidli.xyz/guides/payouts/
+- Onchain Rules (EIP-7702 Delegations): https://docs.quidli.xyz/guides/onchain-rules/
 - Social Reputation & Trust Graph: https://docs.quidli.xyz/guides/reputation-and-trust/
 - REST API Reference: https://docs.quidli.xyz/reference/rest-api/
 - MCP Tools Reference: https://docs.quidli.xyz/reference/mcp-tools/
 - Supported Chains: https://docs.quidli.xyz/reference/chains/
 
 ## Quick Agent Rules
-- Security model: agents authenticate with a revocable API key (`x-api-key`) against an isolated Agent wallet or EIP-7702 spending cap and never hold raw private keys.
+- Security model: agents authenticate with a revocable API key (`x-api-key`) and pay from the user's Agent wallet, through Payments or EIP-7702 onchain rules. They never hold raw private keys.
 - Pass `x-api-key` header (or `CONNECT_API_KEY` env var) for authenticated tools: `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_trust_create`, `connect_trust_revoke`.
 - Use `connect_lookup_exposed` for passive inspection; use `connect_lookup` only when payout addresses are needed.
 - Always call `connect_drop_balance` before `connect_drop`, and pass a fresh UUID as `idempotencyKey`.
