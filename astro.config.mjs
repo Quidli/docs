@@ -64,8 +64,8 @@ export default defineConfig({
           items: [
             { label: 'MCP Server', slug: 'guides/mcp' },
             { label: 'Handle Resolution', slug: 'guides/handle-resolution' },
-            { label: 'Payouts & Agent Wallet', slug: 'guides/payouts' },
-            { label: 'Spending Caps (Delegations)', slug: 'guides/spending-caps' },
+            { label: 'Payments & Agent Wallet', slug: 'guides/payouts' },
+            { label: 'Onchain Rules (Delegations)', slug: 'guides/onchain-rules' },
             { label: 'Social Reputation & Trust', slug: 'guides/reputation-and-trust' },
           ],
         },

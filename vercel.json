@@ -4,5 +4,17 @@
       "source": "/openapi.json",
       "destination": "https://connect.quidli.xyz/api/openapi"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/guides/spending-caps",
+      "destination": "/guides/onchain-rules/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/spending-caps/",
+      "destination": "/guides/onchain-rules/",
+      "permanent": true
+    }
   ]
 }

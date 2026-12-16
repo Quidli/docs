@@ -17,9 +17,9 @@ If someone is paid on a handle that has not signed up on Connect yet:
 
 ## Personal wallets vs. Agent wallet
 
-Connect separates where you receive payouts from what your agents spend:
+Connect separates where you receive payouts from what your agents spend (on Solana, see the note under Agent wallet):
 
 - **Personal wallets (`Personal EVM` / `Personal Solana`):** Built-in wallets created for you by default so you can receive payouts immediately. You can also connect your own external wallets (MetaMask, Phantom, hardware wallets) and star any wallet as your default.
 - **Per-handle routing:** Every linked handle pays into your default wallet unless you click **Customize** on that handle to route it to a different wallet.
-- **Agent wallet (`Payouts`):** A dedicated wallet for automated payouts via the Connect API or MCP. Only funds you add to your Agent wallet can be spent by your agents, leaving your personal wallets untouched.
-- **Spending caps (optional):** If you prefer to spend directly from your own external wallet instead of funding the Agent wallet, set an EIP-7702 spending cap under **Payouts -> Spending caps**.
+- **Agent wallet:** The wallet your agents pay from through the Connect API or MCP, managed on the [Agents page](https://connect.quidli.xyz/agents). Agents send from it only when **Payments** is on, or through **Onchain rules** you set. On EVM it is separate from your Personal wallet. On Solana your Personal and Agent wallet are the same address, so with Payments on, agents can spend what lands there.
+- **Onchain rules (optional):** EIP-7702 delegations on the Agent wallet that the chain itself enforces. They are needed on chains that Payments does not cover. See [Onchain Rules](/guides/onchain-rules/).
