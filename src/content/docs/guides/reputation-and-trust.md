@@ -13,7 +13,7 @@ Query reputation signals across linked accounts using:
 - `connect_scores_by_account` (by platform + handle/ID)
 - `connect_scores_batch` (batch check before a multi-recipient payout)
 
-Signals aggregate multiple identity and network sources (including Quidli social reputation, Farcaster/Neynar, Ethos, and linked wallet activity). Linking more accounts on [connect.quidli.xyz](https://connect.quidli.xyz) makes a profile easier to trust.
+Signals aggregate multiple identity and network sources (including Quidli social reputation, Farcaster/Neynar, Lens, Ethos, and linked wallet activity). Responses include `confidence` (`high`, `medium`, or `low`), positive identity `facets`, and caution `flags` alongside individual provider signals. Linking more accounts on [connect.quidli.xyz](https://connect.quidli.xyz) makes a profile easier to trust.
 
 ## Onchain EAS trust graph
 

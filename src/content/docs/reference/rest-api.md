@@ -24,6 +24,16 @@ curl https://api.connect.quid.li/me \
 
 Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
 
+### Auth tiers and x402 pay-per-request
+
+| Tier | Routes | Auth |
+| :--- | :--- | :--- |
+| **Public** | `GET /chains`, `GET /price`, `POST /trust/check`, `GET /trust/graph/*` | None |
+| **API key or x402** | `POST /lookup`, `/scores/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
+| **API key or Privy Bearer** | `GET /me`, `GET /drop/balance`, `POST /drop`, `POST /trust`, `DELETE /trust` | Account identity required (no x402) |
+
+To pay per request with a local wallet over MCP, see the local stdio `EVM_PRIVATE_KEY` configuration in the [MCP Server](/guides/mcp/) guide or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
+
 ## Interactive OpenAPI Explorer
 
 Browse every route, request schema, and response model in the live OpenAPI explorer:
