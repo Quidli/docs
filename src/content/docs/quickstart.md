@@ -5,11 +5,11 @@ description: Get an API key, resolve a handle, and send your first payout in min
 
 ## 1. Create your Connect account and API key
 
-1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Telegram, Discord, Bluesky, email, phone, or a wallet.
+1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Telegram, Discord, Farcaster, Bluesky, Lens, LinkedIn, email, phone, passkey, or a wallet.
 2. Open the profile menu and click **Enable API access**, or create a key on the [Developers page](https://connect.quidli.xyz/developers).
 3. Copy your `QC_...` API key and store it safely as `CONNECT_API_KEY`.
 
-Read-only lookups (`connect_lookup`, `connect_get_chains`, `connect_scores_*`, `connect_trust_check`) work without an API key under a shared anonymous quota. Authenticated endpoints (balances, payouts, trust writes) require `x-api-key`.
+Keyless MCP tools (`connect_get_chains`, `connect_get_price`, `connect_lookup_exposed`, `connect_lookup`, `connect_scores_*`, `connect_trust_check`, `connect_trust_graph`) work without an API key under a shared anonymous quota. Use `connect_lookup_exposed` for read-only inspection (`connect_lookup` provisions a wallet when a handle does not have one yet). Authenticated endpoints (profile, balances, payouts, trust writes) require `x-api-key`.
 
 ## 2. Connect via MCP (fastest for AI agents)
 
