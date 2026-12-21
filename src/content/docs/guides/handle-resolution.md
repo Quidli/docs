@@ -24,9 +24,9 @@ Every recipient object takes `type` plus **exactly one** of `id` or `username` (
 { "type": "twitter", "username": "quidli" }
 ```
 
-Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky`, `lens`, `linkedin`, `email`, `phone`, `slack`.
+Supported `type` values: `twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `linkedin`, `email`, `phone`, `slack`.
 
-- **Public handles** (`twitter`, `github`, `farcaster`, `bluesky`, `lens`, `telegram`, `linkedin`, `email`, `phone`): resolve anyone openly across the internet.
+- **Public handles** (`twitter`, `github`, `farcaster`, `bluesky`, `lens`, `telegram`, `linkedin`, `email`, `phone`): resolve anyone openly across the internet. For `bluesky`, Connect resolves any ATProto handle (Bluesky or any custom PDS) or `did:plc` using bidirectional DNS TXT / `/.well-known/atproto-did` and `plc.directory` verification.
 - **Workspace & community IDs** (`slack`, `discord`): ideal for internal team bots and community agents that already know members by Slack or Discord ID and want to pay teammates or contributors directly without collecting wallet addresses.
 
 ### Example request (`curl`)

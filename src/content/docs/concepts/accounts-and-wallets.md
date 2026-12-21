@@ -5,7 +5,7 @@ description: How handles, pre-made accounts, Personal wallets, and Agent wallets
 
 ## Handles resolve to wallets
 
-In Quidli Connect, any supported handle (X, GitHub, Telegram, Discord, Farcaster, Bluesky, Lens, LinkedIn, email, or phone) resolves to an EVM and Solana wallet chosen by its owner.
+In Quidli Connect, any supported handle (X, GitHub, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, email, or phone) resolves to an EVM and Solana wallet chosen by its owner.
 
 If someone is paid on a handle that has not signed up on Connect yet:
 
