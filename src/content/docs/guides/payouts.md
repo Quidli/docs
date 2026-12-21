@@ -5,7 +5,7 @@ description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle acro
 
 Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add funds there; chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
 
-Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, recipient allowlists, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Farcaster, Bluesky, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
+Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, recipient allowlists, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Farcaster, ATProto / Bluesky or any PDS, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
 
 ## Recommended payout workflow
 
