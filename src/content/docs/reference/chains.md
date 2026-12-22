@@ -7,14 +7,20 @@ Quidli Connect supports **12 mainnet chains** across EVM and Solana for handle r
 
 ## Mainnet chains
 
-| Chain | Chain ID | Native token | Chain | Chain ID | Native token |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Ethereum | `1` | ETH | World Chain | `480` | ETH |
-| OP Mainnet | `10` | ETH | Monad | `143` | MON |
-| Polygon | `137` | POL | Arc | `5042` | USDC |
-| Base | `8453` | ETH | Celo | `42220` | CELO |
-| Arbitrum One | `42161` | ETH | Robinhood Chain | `4663` | ETH |
-| Avalanche | `43114` | AVAX | Solana | `1399811149` | SOL |
+| Chain | Chain ID | Native token |
+| :--- | :--- | :--- |
+| Ethereum | `1` | ETH |
+| OP Mainnet | `10` | ETH |
+| Polygon | `137` | POL |
+| Monad | `143` | MON |
+| World Chain | `480` | ETH |
+| Robinhood Chain | `4663` | ETH |
+| Arc | `5042` | USDC |
+| Base | `8453` | ETH |
+| Arbitrum One | `42161` | ETH |
+| Celo | `42220` | CELO |
+| Avalanche | `43114` | AVAX |
+| Solana | `1399811149` | SOL |
 
 World Chain Sepolia (`4801`) is also available as a testnet.
 

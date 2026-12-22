@@ -3,23 +3,35 @@ title: MCP Tools Reference
 description: Complete list of Quidli Connect MCP tools, auth requirements, and usage notes.
 ---
 
-Server URL: `https://mcp.connect.quid.li` (or `npx -y @quidli/connect-mcp`).
+- **Full MCP endpoint:** `https://mcp.connect.quid.li` (or local stdio via `npx -y @quidli/connect-mcp`)
+- **Read-only MCP endpoint:** `https://mcp.connect.quid.li/read` (exposes only the 8 read-only tools below; no API key required and no wallet provisioning or writes)
 
-## Keyless tools (no API key required)
+## Read-only tools (no API key required)
+
+Available on both `https://mcp.connect.quid.li` and the dedicated read-only endpoint `https://mcp.connect.quid.li/read` under a shared anonymous quota (or with `x-api-key` for higher limits):
 
 | Tool | Purpose |
 | :--- | :--- |
 | `connect_get_chains` | List supported mainnet chains, chain IDs, and enabled features. |
 | `connect_get_price` | List x402 reference prices for lookup and social reputation endpoints. |
 | `connect_lookup_exposed` | Read-only lookup of publicly exposed profiles without provisioning wallets. |
-| `connect_lookup` | Resolve social handles to EVM and Solana payout wallets (provisions a wallet if needed). |
 | `connect_scores_by_username` | Fetch social reputation signals for a Quidli username. |
 | `connect_scores_by_account` | Fetch social reputation signals for a specific social handle or ID. |
 | `connect_scores_batch` | Batch-fetch social reputation signals for multiple recipients. |
 | `connect_trust_check` | Check whether a depth-1 EAS trust attestation exists for a recipient. |
 | `connect_trust_graph` | Inspect the onchain EAS trust graph for an account. |
 
+## Payout lookup (provisions wallets)
+
+Available on `https://mcp.connect.quid.li` and local stdio (`x-api-key` recommended; works keyless under the shared anonymous quota or via x402). Excluded from `https://mcp.connect.quid.li/read` because it provisions a wallet when a handle does not have one yet. See [Handle Resolution](/guides/handle-resolution/).
+
+| Tool | Purpose |
+| :--- | :--- |
+| `connect_lookup` | Resolve social handles to EVM and Solana payout wallets (provisions a wallet if needed). |
+
 ## Authenticated tools (`x-api-key` required)
+
+Available on `https://mcp.connect.quid.li` and local stdio. Require `x-api-key` (or `CONNECT_API_KEY`).
 
 | Tool | Purpose |
 | :--- | :--- |

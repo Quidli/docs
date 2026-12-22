@@ -9,6 +9,7 @@
 - REST API: https://api.connect.quid.li
 - Interactive OpenAPI: https://docs.quidli.xyz/api/
 - Remote MCP Server: https://mcp.connect.quid.li
+- Read-only MCP Server (8 tools, no API key): https://mcp.connect.quid.li/read
 - Local MCP Package: npx -y @quidli/connect-mcp
 - Marketing Site: https://quidli.xyz
 

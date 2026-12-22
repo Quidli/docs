@@ -115,6 +115,7 @@ export default defineConfig({
           label: 'Reference',
           items: [
             { label: 'REST API Reference', slug: 'reference/rest-api' },
+            { label: 'Interactive API Explorer', link: '/api/' },
             { label: 'MCP Tools Reference', slug: 'reference/mcp-tools' },
             { label: 'Supported Chains', slug: 'reference/chains' },
             { label: 'For AI Agents (llms.txt)', link: '/llms.txt' },
