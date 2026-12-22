@@ -6,7 +6,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Quidli Docs',
-      description: 'Developer documentation for Quidli Connect: resolve social handles to wallets, check social reputation, and send agentic payouts across 12 chains.',
+      description: 'Open agentic payments built on social identity: resolve any social handle to an EVM or Solana wallet (no recipient signup), check social reputation and EAS trust graphs, and send any token or NFT across 12 chains under scoped Limits and Onchain rules.',
       favicon: '/favicon.svg',
       logo: {
         light: './src/assets/quidli-logo-light.svg',
@@ -69,7 +69,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image:alt',
-            content: 'Quidli Connect Docs: resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
+            content: 'Quidli Connect Docs: Open agentic payments built on social identity across 12 chains.',
           },
         },
         {
@@ -83,7 +83,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:image:alt',
-            content: 'Quidli Connect Docs: resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
+            content: 'Quidli Connect Docs: Open agentic payments built on social identity across 12 chains.',
           },
         },
       ],
