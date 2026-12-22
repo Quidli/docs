@@ -64,3 +64,7 @@ curl -X POST https://api.connect.quid.li/drop \
   - Native SOL drops to unfunded accounts require at least `890880` lamports plus ~`5000` lamports fee.
   - SPL token drops require ~`2039280` lamports (~`0.002039` SOL) per recipient needing a new Associated Token Account (ATA). Token-2022 is not supported.
 - **Arc (`5042`):** Native gas and currency is USDC (18 decimals). Omit `tokenContract` to send native USDC.
+
+## What recipients see
+
+When you pay someone by handle, funds land immediately in the wallet tied to that handle. If your app does not provide its own recipient UI, you can point recipients to our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz) to inspect received tokens or NFTs and move them out anytime (or they can export their Personal wallet key to any EVM or Solana wallet from [connect.quidli.xyz](https://connect.quidli.xyz/wallets)).
