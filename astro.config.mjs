@@ -41,7 +41,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: 'https://docs.quidli.xyz/og-docs.png',
+            content: 'https://docs.quidli.xyz/og-docs.png?v=2',
           },
         },
         {
@@ -69,21 +69,21 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image:alt',
-            content: 'Quidli Connect Docs: resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
+            content: 'Quidli Connect Docs: build agentic payments. Let AI agents resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
           },
         },
         {
           tag: 'meta',
           attrs: {
             name: 'twitter:image',
-            content: 'https://docs.quidli.xyz/og-docs.png',
+            content: 'https://docs.quidli.xyz/og-docs.png?v=2',
           },
         },
         {
           tag: 'meta',
           attrs: {
             name: 'twitter:image:alt',
-            content: 'Quidli Connect Docs: resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
+            content: 'Quidli Connect Docs: build agentic payments. Let AI agents resolve social handles to wallets, check social reputation, and send payouts across 12 chains.',
           },
         },
       ],
