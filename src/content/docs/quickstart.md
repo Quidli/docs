@@ -75,4 +75,6 @@ curl -X POST https://api.connect.quid.li/drop \
 3. Click **Add funds** on your **Agent wallet** (tokens plus gas). On chains that Payments does not cover, add **Onchain rules** instead.
 4. Send a payout using `connect_drop` (MCP) or `POST /drop` (REST).
 
+Recipients can view balances, inspect NFTs, and transfer received funds anytime using our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+
 See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.
