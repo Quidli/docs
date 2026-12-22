@@ -89,8 +89,8 @@ export default defineConfig({
       ],
       social: {
         github: 'https://github.com/Quidli/connect-mcp',
-        'x.com': 'https://x.com/quidli',
-        discord: 'https://discord.gg/quidli',
+        'x.com': 'https://x.com/quidliprotocol',
+        discord: 'https://discord.gg/HbGtJkYE',
       },
       sidebar: [
         {

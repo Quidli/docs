@@ -5,13 +5,13 @@ description: Complete list of Quidli Connect MCP tools, auth requirements, and u
 
 Server URL: `https://mcp.connect.quid.li` (or `npx -y @quidli/connect-mcp`).
 
-## Read-only tools (no API key required)
+## Keyless tools (no API key required)
 
 | Tool | Purpose |
 | :--- | :--- |
 | `connect_get_chains` | List supported mainnet chains, chain IDs, and enabled features. |
-| `connect_get_price` | Fetch token price data. |
-| `connect_lookup_exposed` | Passive lookup of publicly exposed profiles without creating wallets. |
+| `connect_get_price` | List x402 reference prices for lookup and social reputation endpoints. |
+| `connect_lookup_exposed` | Read-only lookup of publicly exposed profiles without provisioning wallets. |
 | `connect_lookup` | Resolve social handles to EVM and Solana payout wallets (provisions a wallet if needed). |
 | `connect_scores_by_username` | Fetch social reputation signals for a Quidli username. |
 | `connect_scores_by_account` | Fetch social reputation signals for a specific social handle or ID. |
