@@ -15,10 +15,10 @@ https://api.connect.quid.li
 
 ## Authentication
 
-Pass your API key in the `x-api-key` header:
+Pass your API key in the `x-api-key` header (or `Authorization: Bearer <key>`):
 
 ```bash
-curl https://api.connect.quid.li/me \
+curl https://api.connect.quid.li/account/me \
   -H "x-api-key: $CONNECT_API_KEY"
 ```
 
@@ -29,8 +29,8 @@ Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](ht
 | Tier | Routes | Auth |
 | :--- | :--- | :--- |
 | **Public** | `GET /chains`, `GET /price`, `POST /trust/check`, `GET /trust/graph/*` | None |
-| **API key or x402** | `POST /lookup`, `/scores/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
-| **API key or Privy Bearer** | `GET /me`, `GET /drop/balance`, `POST /drop`, `POST /trust`, `DELETE /trust` | Account identity required (no x402) |
+| **API key or x402** | `POST /lookup`, `POST /lookup/exposed`, `/scores/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
+| **API key or Privy Bearer** | `GET /account/me`, `GET /drop/balance`, `POST /drop`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required (no x402) |
 
 To pay per request with a local wallet over MCP, see the local stdio `EVM_PRIVATE_KEY` configuration in the [MCP Server](/guides/mcp/) guide or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
 
@@ -50,4 +50,4 @@ Browse every route, request schema, and response model in the live OpenAPI explo
 | **Payouts (`/drop`)** | Check balances, send native tokens, ERC-20s, SPL tokens, or NFTs, and inspect payout history. |
 | **Onchain rules** | Create, list, and revoke EIP-7702 delegations on the Agent wallet. |
 | **Trust graph** | Check, list, create, and revoke onchain EAS trust attestations. |
-| **Chains & prices** | Query supported chains, token metadata, and live token prices. |
+| **Chains & prices** | Query supported chains (`GET /chains`) and x402 reference prices (`GET /price`). |

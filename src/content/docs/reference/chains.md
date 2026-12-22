@@ -5,6 +5,19 @@ description: Query live chain support and token standards across 12 mainnet chai
 
 Quidli Connect supports **12 mainnet chains** across EVM and Solana for handle resolution, wallet notifications, and automated payouts (native tokens, ERC-20, SPL, ERC-721, and ERC-1155).
 
+## Mainnet chains
+
+| Chain | Chain ID | Native token | Chain | Chain ID | Native token |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Ethereum | `1` | ETH | World Chain | `480` | ETH |
+| OP Mainnet | `10` | ETH | Monad | `143` | MON |
+| Polygon | `137` | POL | Arc | `5042` | USDC |
+| Base | `8453` | ETH | Celo | `42220` | CELO |
+| Arbitrum One | `42161` | ETH | Robinhood Chain | `4663` | ETH |
+| Avalanche | `43114` | AVAX | Solana | `1399811149` | SOL |
+
+World Chain Sepolia (`4801`) is also available as a testnet.
+
 ## Query live chain configuration
 
 Always use `connect_get_chains` (MCP) or the chains endpoint on `https://api.connect.quid.li` to get the current list of active `chainId` values, native gas tokens, and contract addresses:

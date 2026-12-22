@@ -7,7 +7,7 @@ Quidli Connect ships an official Model Context Protocol (MCP) server so AI agent
 
 ## Remote HTTP MCP (recommended)
 
-Point your MCP client to `https://mcp.connect.quid.li`:
+Point your MCP client to `https://mcp.connect.quid.li` (omit `headers` for keyless access under a shared anonymous quota; `Authorization: Bearer <key>` is also accepted):
 
 ```json
 {
@@ -22,9 +22,23 @@ Point your MCP client to `https://mcp.connect.quid.li`:
 }
 ```
 
-## Local stdio (`@quidli/connect-mcp`)
+CLI one-liners:
 
-Run the npm package directly if your client prefers stdio transport:
+```bash
+# Claude Code
+claude mcp add --transport http quidli https://mcp.connect.quid.li/ --header "x-api-key: <your-connect-api-key>"
+
+# Codex
+export QUIDLI_KEY=<your-connect-api-key>
+codex mcp add quidli --url https://mcp.connect.quid.li/ --bearer-token-env-var QUIDLI_KEY
+
+# Gemini CLI
+gemini mcp add -s user -t http -H "x-api-key: <your-connect-api-key>" quidli https://mcp.connect.quid.li/
+```
+
+## Local stdio & x402 (`@quidli/connect-mcp`)
+
+Run the npm package locally (Node.js 20+) to keep credentials on your machine or pay per call with x402:
 
 ```json
 {
@@ -39,6 +53,8 @@ Run the npm package directly if your client prefers stdio transport:
   }
 }
 ```
+
+To pay per request with USDC on Base (`8453`) instead of an API key, replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<your-wallet-key>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Never send private keys to the hosted endpoint. `connect_me`, `connect_drop`, `connect_drop_balance`, and trust writes still require `CONNECT_API_KEY`.
 
 ## Auth boundaries
 
