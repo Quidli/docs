@@ -34,9 +34,17 @@ Or run the official stdio server locally:
 CONNECT_API_KEY=QC_... npx -y @quidli/connect-mcp
 ```
 
-## 3. Or call the REST API directly
+## 3. Fund your Agent wallet
 
-Base URL: `https://api.connect.quid.li`
+1. Go to the **Agents** page at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
+2. Turn on **Payments**.
+3. Click **Add funds** on your **Agent wallet** (tokens plus gas). On chains that Payments does not cover, add **Onchain rules** instead.
+
+See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.
+
+## 4. Resolve a handle and send a payout
+
+Send payouts via MCP (`connect_drop`) or directly against the REST API (`https://api.connect.quid.li`).
 
 Resolve a social handle to its wallet addresses:
 
@@ -68,13 +76,4 @@ curl -X POST https://api.connect.quid.li/drop \
   }'
 ```
 
-## 4. Fund your agent wallet and send a payout
-
-1. Go to the **Agents** page at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
-2. Turn on **Payments**.
-3. Click **Add funds** on your **Agent wallet** (tokens plus gas). On chains that Payments does not cover, add **Onchain rules** instead.
-4. Send a payout using `connect_drop` (MCP) or `POST /drop` (REST).
-
 Recipients can view balances, inspect NFTs, and transfer received funds anytime using our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
-
-See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.

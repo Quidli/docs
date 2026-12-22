@@ -32,7 +32,7 @@ Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](ht
 | **API key or x402** | `POST /lookup`, `POST /lookup/exposed`, `/scores/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
 | **API key or Privy Bearer** | `GET /account/me`, `GET /drop/balance`, `POST /drop`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required (no x402) |
 
-To pay per request with a local wallet over MCP, see the local stdio `EVM_PRIVATE_KEY` configuration in the [MCP Server](/guides/mcp/) guide or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
+To pay per request with a local wallet over stdio MCP, configure `EVM_PRIVATE_KEY` and `CONNECT_X402_EVM_NETWORK` as shown in [Local stdio & x402](/guides/mcp/#local-stdio--x402-quidliconnect-mcp) or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
 
 ## Interactive OpenAPI Explorer
 
