@@ -5,6 +5,7 @@
 ## URLs
 - Docs: https://docs.quidli.xyz
 - Web App: API keys at https://connect.quidli.xyz/developers; Agent wallet, Payments, Trust and Onchain rules at https://connect.quidli.xyz/agents
+- Companion Wallet (free recipient UI): https://wallet.quidli.xyz
 - REST API: https://api.connect.quid.li
 - Interactive OpenAPI: https://docs.quidli.xyz/api/
 - Remote MCP Server: https://mcp.connect.quid.li
