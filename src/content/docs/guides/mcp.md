@@ -36,6 +36,47 @@ codex mcp add quidli --url https://mcp.connect.quid.li/ --bearer-token-env-var Q
 gemini mcp add -s user -t http -H "x-api-key: <your-connect-api-key>" quidli https://mcp.connect.quid.li/
 ```
 
+## Use from code
+
+Point your agent SDK's Streamable HTTP MCP client at `https://mcp.connect.quid.li`. Omit `headers` for keyless lookups and reputation reads, or pass `x-api-key` for payouts and authenticated tools.
+
+### Vercel AI SDK (`@ai-sdk/mcp`)
+
+```ts
+import { createMCPClient } from '@ai-sdk/mcp';
+
+const quidli = await createMCPClient({
+  transport: {
+    type: 'http',
+    url: 'https://mcp.connect.quid.li',
+    headers: { 'x-api-key': process.env.CONNECT_API_KEY! }, // omit for keyless reads
+  },
+});
+
+const tools = await quidli.tools(); // pass to generateText / streamText
+// call await quidli.close() when done
+```
+
+### OpenAI Agents SDK (`@openai/agents`)
+
+```ts
+import { Agent, MCPServerStreamableHttp } from '@openai/agents';
+
+const quidli = new MCPServerStreamableHttp({
+  name: 'quidli',
+  url: 'https://mcp.connect.quid.li',
+  requestInit: {
+    headers: { 'x-api-key': process.env.CONNECT_API_KEY! }, // omit for keyless reads
+  },
+});
+
+await quidli.connect();
+const agent = new Agent({ name: 'Payouts', mcpServers: [quidli] });
+// call await quidli.close() when done
+```
+
+Building a deterministic backend integration, bot, or CI workflow without LLM tool calling? Call the plain HTTP [REST API](/reference/rest-api/) directly instead.
+
 ## Local stdio & x402 (`@quidli/connect-mcp`)
 
 Run the npm package locally (Node.js 20+) to keep credentials on your machine or pay per call with x402:
