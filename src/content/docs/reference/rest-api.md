@@ -15,7 +15,7 @@ https://api.connect.quid.li
 
 ## Authentication
 
-Pass your API key in the `x-api-key` header (or `Authorization: Bearer <key>`):
+Pass your API key in the `x-api-key` header (on the REST API, `Authorization: Bearer` is for Privy session tokens only; for Bearer API keys, use the hosted MCP server at `https://mcp.connect.quid.li`):
 
 ```bash
 curl https://api.connect.quid.li/account/me \
@@ -28,9 +28,10 @@ Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](ht
 
 | Tier | Routes | Auth |
 | :--- | :--- | :--- |
-| **Public** | `GET /chains`, `GET /price`, `POST /trust/check`, `GET /trust/graph/*` | None |
-| **API key or x402** | `POST /lookup`, `POST /lookup/exposed`, `/scores/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
-| **API key or Privy Bearer** | `GET /account/me`, `GET /drop/balance`, `POST /drop`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required (no x402) |
+| **Public** | `GET /chains`, `GET /price` | None |
+| **API key or x402** | `POST /lookup`, `POST /lookup/exposed`, `/scores/*`, `POST /trust/check`, `GET /trust/graph/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
+| **API key** | `GET /account/me`, `GET /drop/balance` | `x-api-key` required (no x402) |
+| **API key or Privy Bearer** | `POST /drop`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required via `x-api-key` or Privy Bearer token (no x402) |
 
 To pay per request with a local wallet over stdio MCP, configure `EVM_PRIVATE_KEY` and `CONNECT_X402_EVM_NETWORK` as shown in [Local stdio & x402](/guides/mcp/#local-stdio--x402-quidliconnect-mcp) or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
 
@@ -47,7 +48,7 @@ Browse every route, request schema, and response model in the live OpenAPI explo
 | :--- | :--- |
 | **Resolution** | Resolve social handles (`twitter`, `github`, `telegram`, `discord`, `farcaster`, `bluesky` for any ATProto handle or `did:plc`, `lens`, `linkedin`, `email`, `phone`, `slack`) to EVM and Solana wallets. |
 | **Social reputation** | Fetch reputation signals by username, by social account, or in batch. |
-| **Payouts (`/drop`)** | Check balances, send native tokens, ERC-20s, SPL tokens, or NFTs, and inspect payout history. |
-| **Onchain rules** | Create, list, and revoke EIP-7702 delegations on the Agent wallet. |
+| **Payouts (`/drop`)** | Check Agent wallet balances (`GET /drop/balance`) and send native tokens, ERC-20s, SPL tokens, or NFTs (`POST /drop`). |
+| **Onchain rules** | Configure EIP-7702 delegations on your Agent wallet at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents#onchain-rules), then pass `delegationId` on `POST /drop`. |
 | **Trust graph** | Check, list, create, and revoke onchain EAS trust attestations. |
 | **Chains & prices** | Query supported chains (`GET /chains`) and x402 reference prices (`GET /price`). |

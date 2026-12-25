@@ -26,7 +26,7 @@ World Chain Sepolia (`4801`) is also available as a testnet.
 
 ## Query live chain configuration
 
-Always use `connect_get_chains` (MCP) or the chains endpoint on `https://api.connect.quid.li` to get the current list of active `chainId` values, native gas tokens, and contract addresses:
+Always use `connect_get_chains` (MCP) or the chains endpoint on `https://api.connect.quid.li` to get the current list of active `chainId` values, CAIP-2 identifiers, native gas tokens, and supported features (`lookup` and `drop`):
 
 ```bash
 curl https://api.connect.quid.li/chains
