@@ -3,7 +3,7 @@ title: Social Reputation & Trust
 description: Evaluate social reputation signals and manage onchain EAS trust graphs before paying recipients.
 ---
 
-Connect helps agents verify who is on the other end of a handle before sending funds.
+Connect helps agents verify who is on the other end of a handle before sending payouts.
 
 ## Social reputation
 
