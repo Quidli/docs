@@ -3,7 +3,7 @@ title: Payments & Agent Wallet
 description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle across 12 chains.
 ---
 
-Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add funds there; chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
+Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add tokens there; chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
 
 Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, recipient allowlists, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Farcaster, ATProto / Bluesky or any PDS, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
 
@@ -67,4 +67,4 @@ curl -X POST https://api.connect.quid.li/drop \
 
 ## What recipients see
 
-When you pay someone by handle, funds land immediately in the wallet tied to that handle. If your app does not provide its own recipient UI, you can point recipients to our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz) to inspect received tokens or NFTs and move them out anytime (or they can export their Personal wallet key to any EVM or Solana wallet from [connect.quidli.xyz](https://connect.quidli.xyz/wallets)).
+When you pay someone by handle, tokens land immediately in the wallet tied to that handle. If your app does not provide its own recipient UI, you can point recipients to our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz) to inspect received tokens or NFTs and move them out anytime (or they can export their Personal wallet key to any EVM or Solana wallet from [connect.quidli.xyz](https://connect.quidli.xyz/wallets)).

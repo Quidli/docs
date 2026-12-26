@@ -14,7 +14,7 @@ Use `connect_lookup_exposed` when you only want to inspect publicly exposed prof
 
 ## Payout resolution (`connect_lookup`)
 
-Use `connect_lookup` when you need a payout address. If the recipient does not have a Connect wallet yet, `connect_lookup` provisions one so you can pay them immediately. Recipients can later sign in with that same handle to view or move received funds via our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage routing and export keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+Use `connect_lookup` when you need a payout address. If the recipient does not have a Connect wallet yet, `connect_lookup` provisions one so you can pay them immediately. Recipients can later sign in with that same handle to view or move received tokens via our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage routing and export keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
 ### Recipient schema
 
