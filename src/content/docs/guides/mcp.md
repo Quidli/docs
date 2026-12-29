@@ -95,13 +95,13 @@ Run the npm package locally (Node.js 20+) to keep credentials on your machine or
 }
 ```
 
-To pay per request with USDC on Base (`8453`) instead of an API key, replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<your-wallet-key>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Never send private keys to the hosted endpoint. `connect_me`, `connect_drop`, `connect_drop_balance`, and trust writes still require `CONNECT_API_KEY`.
+To pay per request with USDC on Base (`8453`) instead of an API key, replace `CONNECT_API_KEY` with `"EVM_PRIVATE_KEY": "0x<your-wallet-key>"` and `"CONNECT_X402_EVM_NETWORK": "8453"` (`84532` for Base Sepolia). Never send private keys to the hosted endpoint. `connect_me`, `connect_drop`, `connect_drop_balance`, `connect_drop_status`, and trust writes still require `CONNECT_API_KEY`.
 
 ## Auth boundaries
 
 - **No API key required (shared anonymous quota):**
   `connect_get_price`, `connect_get_chains`, `connect_lookup`, `connect_lookup_exposed`, `connect_scores_by_username`, `connect_scores_by_account`, `connect_scores_batch`, `connect_trust_check`, `connect_trust_graph`.
 - **API key required (`x-api-key` or `CONNECT_API_KEY`):**
-  `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_trust_create`, `connect_trust_revoke`.
+  `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_drop_status`, `connect_trust_create`, `connect_trust_revoke`.
 
 See the [MCP Tools Reference](/reference/mcp-tools/) for the full tool list and workflow rules.

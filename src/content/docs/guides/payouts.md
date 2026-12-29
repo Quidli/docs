@@ -5,14 +5,17 @@ description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle acro
 
 Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add tokens there; chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
 
-Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, recipient allowlists, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Farcaster, ATProto / Bluesky or any PDS, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
+Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, optional auto-approve thresholds, recipient allowlists, pause/resume toggle, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Farcaster, ATProto / Bluesky or any PDS, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
 
 ## Recommended payout workflow
 
 1. **Verify chain support:** Call `connect_get_chains` if you need a `chainId` or supported token standards.
 2. **Check balances first:** Call `connect_drop_balance` on the target `chainId`. Zero balances are omitted; confirm both token balance and native gas.
 3. **Check reputation or trust (recommended for unknown handles):** Call `connect_scores_batch` or `connect_trust_check`, or pass `trustFilter` directly on the payout call.
-4. **Execute with idempotency:** Always pass a fresh UUID as `idempotencyKey`. If the endpoint returns HTTP `202` (recipients still provisioning), retry with the **same** `idempotencyKey`.
+4. **Execute with idempotency and optional context:** Always pass a fresh UUID as `idempotencyKey`. Optionally include `memo` (up to 280 characters) and `referenceUrl` (`http://` or `https://`, up to 512 characters) so activity logs and team alerts show why the payout was sent.
+5. **Handle HTTP `202` responses:**
+   - `status: "processing"`: recipients are still provisioning; retry with the **same** `idempotencyKey` and body.
+   - `status: "awaiting_approval"`: the payout exceeded the token rule's `autoApproveMax` threshold and is queued for human review on the [Agents page](https://connect.quidli.xyz/agents#approvals). Poll `connect_drop_status` (`GET /drop/:id`) with the returned `id` to check whether it was approved, sent, or rejected.
 
 ## Example: send tokens to a handle (`POST /drop`)
 
@@ -29,6 +32,8 @@ curl -X POST https://api.connect.quid.li/drop \
       "mode": "skip",
       "context": "team:quidli"
     },
+    "memo": "Merged PR #42: fix retry backoff",
+    "referenceUrl": "https://github.com/org/repo/pull/42",
     "recipients": [
       { "type": "farcaster", "username": "alice" },
       { "type": "twitter", "username": "quidli" }
@@ -64,6 +69,13 @@ curl -X POST https://api.connect.quid.li/drop \
   - Native SOL drops to unfunded accounts require at least `890880` lamports plus ~`5000` lamports fee.
   - SPL token drops require ~`2039280` lamports (~`0.002039` SOL) per recipient needing a new Associated Token Account (ATA). Token-2022 is not supported.
 - **Arc (`5042`):** Native gas and currency is USDC (18 decimals). Omit `tokenContract` to send native USDC.
+
+## Approvals, pause controls, and team alerts
+
+- **Auto-approve thresholds (`autoApproveMax`):** On any token rule for an API key ([Developers page](https://connect.quidli.xyz/developers)), optionally set **Auto-approve up to**. Leave blank (`null`) to auto-approve every payout within Limits, enter an amount to auto-approve up to that total and hold larger payouts as `awaiting_approval`, or enter `0` to require human approval for every payout of that token. Pending approvals reserve rolling-window Limits until rejected or failed.
+- **Teammate Approvers:** Add up to 10 Connect teammates on the [Agents page](https://connect.quidli.xyz/agents) by Connect username, email, or linked EVM/Solana wallet. Approvers can approve or reject `awaiting_approval` payouts for your Agent wallet (even if they do not have an API key of their own), and cannot view or edit your API keys, Limits, Onchain rules, or withdraw tokens.
+- **Per-key pause:** Pause or resume outbound payouts for an individual API key from the [Developers page](https://connect.quidli.xyz/developers) without revoking or rotating its secret. Paused keys return `403 API_KEY_PAUSED` on new `POST /drop` requests (while human approvals on already-queued payouts still succeed unless the key was revoked).
+- **Slack & Discord team alerts:** Add a Slack or Discord incoming webhook on the [Agents page](https://connect.quidli.xyz/agents) to receive alerts when payouts need approval (with a direct link to `#approvals`), are sent, fail, or are rejected.
 
 ## What recipients see
 

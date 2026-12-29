@@ -37,6 +37,7 @@ Available on `https://mcp.connect.quid.li` and local stdio. Require `x-api-key` 
 | :--- | :--- |
 | `connect_me` | Return the authenticated Connect account, linked handles, and wallets. |
 | `connect_drop_balance` | Check token and native gas balances on your Agent wallet for a given `chainId`. |
-| `connect_drop` | Send native tokens, ERC-20s, SPL tokens, or NFTs to handles or wallet addresses. |
+| `connect_drop` | Send native tokens, ERC-20s, SPL tokens, or NFTs to handles or wallet addresses (supports `trustFilter`, `memo`, `referenceUrl`, and `202 awaiting_approval`). |
+| `connect_drop_status` | Poll the status and details of a payout created by this API key (including `awaiting_approval`, `rejected`, `transferHash`, and `rejectionReason`). |
 | `connect_trust_create` | Create an onchain EAS trust attestation on Base (requires Base ETH gas). |
 | `connect_trust_revoke` | Revoke an existing onchain EAS trust attestation on Base. |
