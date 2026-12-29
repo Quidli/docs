@@ -27,8 +27,9 @@
 
 ## Quick Agent Rules
 - Security model: agents authenticate with a revocable API key (`x-api-key`) and pay from the user's Agent wallet, through Payments or EIP-7702 onchain rules. They never hold raw private keys.
-- Pass `x-api-key` header (or `CONNECT_API_KEY` env var) for authenticated tools: `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_trust_create`, `connect_trust_revoke`.
+- Pass `x-api-key` header (or `CONNECT_API_KEY` env var) for authenticated tools: `connect_me`, `connect_drop_balance`, `connect_drop`, `connect_drop_status`, `connect_trust_create`, `connect_trust_revoke`.
 - Use `connect_lookup_exposed` for passive inspection; use `connect_lookup` only when payout addresses are needed.
-- Always call `connect_drop_balance` before `connect_drop`, and pass a fresh UUID as `idempotencyKey`.
+- Always call `connect_drop_balance` before `connect_drop`, and pass a fresh UUID as `idempotencyKey`. Optional `memo` and `referenceUrl` record payout context for activity logs and team alerts.
+- When `connect_drop` returns `202` with `status: "awaiting_approval"` (above the key's `autoApproveMax` threshold), poll `connect_drop_status` with the returned `id` instead of retrying with a new `idempotencyKey`.
 - Omit `tokenContract` (or set to `null`) for native token transfers; never pass the zero address.
 - Resolve `linkedin` and `slack` handles via `connect_lookup` first, then send via `type: "wallet"`.
