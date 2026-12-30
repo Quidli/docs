@@ -1,6 +1,6 @@
 # Quidli Connect
 
-> Open agentic payments built on social identity. Resolve any social handle (X, GitHub, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, phone) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains under scoped Limits and Onchain rules.
+> Open agentic payments built on social identity. Resolve any social handle (X, GitHub, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, phone) or onchain name (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns`) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains under scoped Limits and Onchain rules.
 
 ## URLs
 - Docs: https://docs.quidli.xyz

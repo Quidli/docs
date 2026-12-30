@@ -47,7 +47,7 @@ Browse every route, request schema, and response model in the live OpenAPI explo
 
 | Area | Capabilities |
 | :--- | :--- |
-| **Resolution** | Resolve social handles (`twitter`, `github`, `twitch`, `telegram`, `discord`, `farcaster`, `bluesky` for any ATProto handle or `did:plc`, `lens`, `linkedin`, `email`, `phone`, `slack`) to EVM and Solana wallets. |
+| **Resolution** | Resolve social handles (`twitter`, `github`, `twitch`, `telegram`, `discord`, `farcaster`, `bluesky` for any ATProto handle or `did:plc`, `lens`, `linkedin`, `email`, `phone`, `slack`) and onchain names (`wallet` with `.eth`, `.base.eth`, `.sol`, `.sns`) to EVM and Solana wallets. |
 | **Social reputation** | Fetch reputation signals by username, by social account, or in batch. |
 | **Payouts (`/drop`)** | Check Agent wallet balances (`GET /drop/balance`), send native tokens, ERC-20s, SPL tokens, or NFTs (`POST /drop`, with optional `memo` and `referenceUrl`), poll payout status (`GET /drop/:id`), and review pending approvals (`GET /drop/approvals`, `POST /drop/:id/approve`, `POST /drop/:id/reject`). |
 | **Onchain rules** | Configure EIP-7702 delegations on your Agent wallet at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents#onchain-rules), then pass `delegationId` on `POST /drop`. |
