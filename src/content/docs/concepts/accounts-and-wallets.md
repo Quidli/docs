@@ -13,7 +13,7 @@ If someone is paid on a handle that has not signed up on Connect yet:
 2. Payouts land in that wallet immediately.
 3. When the owner later signs in with that same social account, they immediately control that wallet. They can view balances, NFTs, and transfer tokens using our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage handle routing, default wallets, and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 
-> **Tip for recipients:** Always sign in with the social account you were paid on, then link your other handles under **Socials** so future payouts across all of your accounts land in one place. You can also sign in or link **Google** and **Apple** accounts (kept private on your profile by default, just like email and phone).
+> **Tip for recipients:** Always sign in with the social account you were paid on, then link your other handles under **Socials** so future payouts across all of your accounts land in one place. You can also sign in or link a **Google** account (kept private on your profile by default, just like email and phone).
 
 ## Personal wallets vs. Agent wallet
 
