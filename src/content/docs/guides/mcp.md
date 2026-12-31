@@ -75,7 +75,7 @@ const agent = new Agent({ name: 'Payouts', mcpServers: [quidli] });
 // call await quidli.close() when done
 ```
 
-Building a deterministic backend integration, bot, or CI workflow without LLM tool calling? Call the plain HTTP [REST API](/reference/rest-api/) directly instead.
+Building a deterministic backend integration, bot, or CI workflow without LLM tool calling? Call the plain HTTP [REST API](/reference/rest-api/) directly instead, or automate merged GitHub PR payouts with our [GitHub Action](/guides/payouts/#github-action-pr-payouts) (`Quidli/connect-payout-action@v1`).
 
 ## Local stdio & x402 (`@quidli/connect-mcp`)
 
