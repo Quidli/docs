@@ -27,7 +27,7 @@ Available on `https://mcp.connect.quid.li` and local stdio (`x-api-key` recommen
 
 | Tool | Purpose |
 | :--- | :--- |
-| `connect_lookup` | Resolve social handles to EVM and Solana payout wallets (provisions a wallet if needed). |
+| `connect_lookup` | Resolve social handles and onchain names (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns` via `type: "wallet"`) to EVM and Solana payout wallets (provisions a wallet for new social handles). |
 
 ## Authenticated tools (`x-api-key` required)
 
@@ -37,7 +37,7 @@ Available on `https://mcp.connect.quid.li` and local stdio. Require `x-api-key` 
 | :--- | :--- |
 | `connect_me` | Return the authenticated Connect account, linked handles, and wallets. |
 | `connect_drop_balance` | Check token and native gas balances on your Agent wallet for a given `chainId`. |
-| `connect_drop` | Send native tokens, ERC-20s, SPL tokens, or NFTs to handles or wallet addresses (supports `trustFilter`, `memo`, `referenceUrl`, and `202 awaiting_approval`). |
+| `connect_drop` | Send native tokens, ERC-20s, SPL tokens, or NFTs to social handles, raw wallet addresses, or onchain names (`.eth`, `.base.eth`, `.sol` / `.sns`; supports `trustFilter`, `memo`, `referenceUrl`, and `202 awaiting_approval`). |
 | `connect_drop_status` | Poll the status and details of a payout created by this API key (including `awaiting_approval`, `rejected`, `transferHash`, and `rejectionReason`). |
 | `connect_trust_create` | Create an onchain EAS trust attestation on Base (requires Base ETH gas). |
 | `connect_trust_revoke` | Revoke an existing onchain EAS trust attestation on Base. |
