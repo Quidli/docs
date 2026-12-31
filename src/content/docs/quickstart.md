@@ -5,7 +5,7 @@ description: Get an API key, resolve a handle, and send your first payout in min
 
 ## 1. Create your Connect account and API key
 
-1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Twitch, Telegram, Discord, Farcaster, ATProto (Bluesky or any PDS), Lens, LinkedIn, email, phone, passkey, or a wallet.
+1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Twitch, Google, Telegram, Discord, Farcaster, ATProto (Bluesky or any PDS), Lens, LinkedIn, email, phone, passkey, or a wallet.
 2. Open the profile menu and click **Enable API access**, or create a key on the [Developers page](https://connect.quidli.xyz/developers).
 3. Copy your `QC_...` API key and store it safely as `CONNECT_API_KEY`.
 
@@ -77,3 +77,5 @@ curl -X POST https://api.connect.quid.li/drop \
 ```
 
 Recipients can view balances, inspect NFTs, and transfer received tokens anytime using our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
+
+Automating merged GitHub PR payouts from CI? See the [GitHub Action guide](/guides/payouts/#github-action-pr-payouts) (`Quidli/connect-payout-action@v1`).
