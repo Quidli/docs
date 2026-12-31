@@ -41,7 +41,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             property: 'og:image',
-            content: 'https://docs.quidli.xyz/og-docs.png',
+            content: 'https://docs.quidli.xyz/og-docs.png?v=2',
           },
         },
         {
@@ -76,7 +76,7 @@ export default defineConfig({
           tag: 'meta',
           attrs: {
             name: 'twitter:image',
-            content: 'https://docs.quidli.xyz/og-docs.png',
+            content: 'https://docs.quidli.xyz/og-docs.png?v=2',
           },
         },
         {
