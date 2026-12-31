@@ -78,6 +78,39 @@ curl -X POST https://api.connect.quid.li/drop \
 - **Per-key pause:** Pause or resume outbound payouts for an individual API key from the [Developers page](https://connect.quidli.xyz/developers) without revoking or rotating its secret. Paused keys return `403 API_KEY_PAUSED` on new `POST /drop` requests (while human approvals on already-queued payouts still succeed unless the key was revoked).
 - **Slack & Discord team alerts:** Add a Slack or Discord incoming webhook on the [Agents page](https://connect.quidli.xyz/agents) to receive alerts when payouts need approval (with a direct link to `#approvals`), are sent, fail, or are rejected.
 
+## GitHub Action (PR payouts)
+
+To pay merged pull request authors automatically from CI without putting private keys in repository secrets, use [Quidli/connect-payout-action@v1](https://github.com/Quidli/connect-payout-action):
+
+```yaml
+name: PR Payout
+
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions:
+  pull-requests: write
+  issues: read
+
+jobs:
+  payout:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Quidli/connect-payout-action@v1
+        with:
+          quidli-api-key: ${{ secrets.QUIDLI_CONNECT_API_KEY }}
+          chain-id: '8453' # Base (or 1399811149 for Solana, 42161 for Arbitrum, etc.)
+          token-contract: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913' # omit for native token
+          token-decimals: '6'
+          token-symbol: 'USDC'
+          max-payout: '50'
+```
+
+- Resolves the PR author's stable GitHub account ID (`pr.user.id`), derives a deterministic UUIDv5 `idempotencyKey` per PR so re-runs cannot double-pay, and attaches the PR title as `memo` and PR URL as `referenceUrl`.
+- Label a PR `payout:10` (or `payout:0.01`) and merge it to send the payout and post the onchain receipt as a PR comment.
+
 ## What recipients see
 
 When you pay someone by handle, tokens land immediately in the wallet tied to that handle. If your app does not provide its own recipient UI, you can point recipients to our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz) to inspect received tokens or NFTs and move them out anytime (or they can export their Personal wallet key to any EVM or Solana wallet from [connect.quidli.xyz](https://connect.quidli.xyz/wallets)).
