@@ -24,10 +24,10 @@ Every recipient object takes `type` plus **exactly one** of `id` or `username` (
 { "type": "twitter", "username": "quidli" }
 ```
 
-Supported `type` values: `twitter`, `github`, `twitch`, `telegram`, `discord`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `linkedin`, `email`, `phone`, `slack`, and `wallet` (for onchain names: ENS `.eth`, Basenames `.base.eth`, and Solana `.sol` / `.sns`).
+Supported `type` values: `twitter`, `github`, `twitch`, `telegram`, `discord`, `farcaster`, `bluesky` (any ATProto handle or `did:plc`), `lens`, `linkedin`, `email`, `phone`, `slack`, and `wallet` (for onchain names: ENS `.eth`, Basenames `.base.eth`, and Solana `.sns`).
 
 - **Public handles** (`twitter`, `github`, `twitch`, `farcaster`, `bluesky`, `lens`, `telegram`, `linkedin`, `email`, `phone`): resolve anyone openly across the internet. For `bluesky`, Connect resolves any ATProto handle (Bluesky or any custom PDS) or `did:plc` using bidirectional DNS TXT / `/.well-known/atproto-did` and `plc.directory` verification.
-- **Onchain names** (`wallet` with `.eth`, `.base.eth`, `.sol`, or `.sns`): resolve ENS, Basenames, and Solana Name Service domains directly to EVM or Solana addresses with no recipient signup. Raw wallet addresses are rejected on `POST /lookup` and accepted directly on `POST /drop`.
+- **Onchain names** (`wallet` with `.eth`, `.base.eth`, or `.sns`): resolve ENS, Basenames, and Solana Name Service domains directly to EVM or Solana addresses with no recipient signup. Raw wallet addresses are rejected on `POST /lookup` and accepted directly on `POST /drop`.
 - **Workspace & community IDs** (`slack`, `discord`): ideal for internal team bots and community agents that already know members by Slack or Discord ID and want to pay teammates or contributors directly without collecting wallet addresses.
 
 ### Example request (`curl`)
