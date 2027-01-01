@@ -110,6 +110,7 @@ jobs:
 
 - Resolves the PR author's stable GitHub account ID (`pr.user.id`), derives a deterministic UUIDv5 `idempotencyKey` per PR so re-runs cannot double-pay, and attaches the PR title as `memo` and PR URL as `referenceUrl`.
 - Label a PR `payout:10` (or `payout:0.01`) and merge it to send the payout and post the onchain receipt as a PR comment.
+- If the API key has an `autoApproveMax` threshold and the PR payout exceeds it, the Action exits cleanly with `paid=false`, `status=awaiting_approval`, and `drop-id`, and posts a PR comment linking to [connect.quidli.xyz/agents#approvals](https://connect.quidli.xyz/agents#approvals).
 
 ## What recipients see
 
