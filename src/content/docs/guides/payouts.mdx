@@ -112,7 +112,7 @@ Omit `tokenContract` (or set it to `null`) to send the chain's native gas curren
 ## Platform & token rules
 
 - **Native tokens:** Omit `tokenContract` or set it to `null`. Never pass the zero address (`0x000...000`).
-- **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as ENS (`.eth`), Basenames (`.base.eth`), and Solana Name Service (`.sol` / `.sns`) names. You can mix raw addresses and onchain names in the same `wallet` batch (use `.eth`/`.base.eth` on EVM chains and `.sol`/`.sns` on Solana `1399811149`).
+- **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as ENS (`.eth`), Basenames (`.base.eth`), and Solana Name Service (`.sns`) names. You can mix raw addresses and onchain names in the same `wallet` batch (use `.eth`/`.base.eth` on EVM chains and `.sns` on Solana `1399811149`).
 - **LinkedIn & Slack recipients:** Not accepted directly as social recipients on `/drop`. Resolve them with `connect_lookup` first, then send using `type: "wallet"` with `ethWalletAddress` (EVM) or `solWalletAddress` (Solana). Do not mix `wallet` and social recipient types in a single call.
 - **NFTs (`erc721` / `erc1155`):** Set `tokenStandard`, `tokenContract`, and `tokenId` on each recipient (plus `tokenAmount` for `erc1155`). Do not pass `amountInWeiPerRecipient`.
 - **Solana (`1399811149`):**
