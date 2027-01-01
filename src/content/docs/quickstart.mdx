@@ -3,6 +3,8 @@ title: Quickstart
 description: Get an API key, resolve a handle, and send your first payout in minutes.
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 ## 1. Create your Connect account and API key
 
 1. Sign in at [connect.quidli.xyz](https://connect.quidli.xyz) with X, GitHub, Twitch, Google, Telegram, Discord, Farcaster, ATProto (Bluesky or any PDS), Lens, LinkedIn, email, phone, passkey, or a wallet.
@@ -38,7 +40,7 @@ CONNECT_API_KEY=QC_... npx -y @quidli/connect-mcp
 
 1. Go to the **Agents** page at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents).
 2. Turn on **Payments**.
-3. Click **Add tokens** on your **Agent wallet** (tokens plus gas). On chains that Payments does not cover, add **Onchain rules** instead.
+3. Click **Add tokens** on your **Agent wallet** (tokens plus gas on EVM or Solana). On EVM chains that Payments does not cover, add **Onchain rules** instead.
 
 See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.
 
@@ -46,7 +48,7 @@ See the [Payments & Agent Wallet](/guides/payouts/) guide for full details.
 
 Send payouts via MCP (`connect_drop`) or directly against the REST API (`https://api.connect.quid.li`).
 
-Resolve a social handle to its wallet addresses:
+Resolve a social handle to its EVM and Solana wallet addresses:
 
 ```bash
 curl -X POST https://api.connect.quid.li/lookup \
@@ -59,22 +61,44 @@ curl -X POST https://api.connect.quid.li/lookup \
   }'
 ```
 
-Send a payout to a handle:
+Send a payout to a handle on Solana or any supported EVM chain:
 
-```bash
-curl -X POST https://api.connect.quid.li/drop \
-  -H "Content-Type: application/json" \
-  -H "x-api-key: $CONNECT_API_KEY" \
-  -d '{
-    "chainId": 8453,
-    "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
-    "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "amountInWeiPerRecipient": "1000000",
-    "recipients": [
-      { "type": "twitter", "username": "quidli" }
-    ]
-  }'
-```
+<Tabs syncKey="chain">
+  <TabItem label="Solana">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 1399811149,
+        "idempotencyKey": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "tokenContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amountInWeiPerRecipient": "1000000",
+        "recipients": [
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+  <TabItem label="EVM (Base)">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 8453,
+        "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+        "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amountInWeiPerRecipient": "1000000",
+        "recipients": [
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+</Tabs>
+
+Omit `tokenContract` (or set it to `null`) to send a chain's native token (SOL, ETH, POL, AVAX, etc.).
 
 Recipients can view balances, inspect NFTs, and transfer received tokens anytime using our free companion interface at [wallet.quidli.xyz](https://wallet.quidli.xyz), or manage handle routing and keys at [connect.quidli.xyz](https://connect.quidli.xyz).
 

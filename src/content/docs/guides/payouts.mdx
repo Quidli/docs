@@ -3,7 +3,9 @@ title: Payments & Agent Wallet
 description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle across 12 chains.
 ---
 
-Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add tokens there; chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Payouts (`connect_drop` in MCP / `POST /drop` in REST) let your agents or backend send native tokens, ERC-20s, SPL tokens, or NFTs directly to social handles, workspace IDs, or wallet addresses from your **Agent wallet**. Turn on **Payments** on the [Agents page](https://connect.quidli.xyz/agents) and add tokens there; EVM chains that Payments does not cover need [Onchain rules](/guides/onchain-rules/) instead.
 
 Issue a dedicated, scoped API key per agent (with its own allowed tokens, rolling spend **Limits**, optional auto-approve thresholds, recipient allowlists, pause/resume toggle, and expiry, set on the [Developers page](https://connect.quidli.xyz/developers)). This works for open social payouts (X, GitHub, Twitch, Farcaster, ATProto / Bluesky or any PDS, Lens, Telegram) as well as internal Slack or Discord bots rewarding teammates and contributors without exposing treasury keys.
 
@@ -19,51 +21,98 @@ Issue a dedicated, scoped API key per agent (with its own allowed tokens, rollin
 
 ## Example: send tokens to a handle (`POST /drop`)
 
-```bash
-curl -X POST https://api.connect.quid.li/drop \
-  -H "Content-Type: application/json" \
-  -H "x-api-key: $CONNECT_API_KEY" \
-  -d '{
-    "chainId": 8453,
-    "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
-    "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "amountInWeiPerRecipient": "1000000",
-    "trustFilter": {
-      "mode": "skip",
-      "context": "team:quidli"
-    },
-    "memo": "Merged PR #42: fix retry backoff",
-    "referenceUrl": "https://github.com/org/repo/pull/42",
-    "recipients": [
-      { "type": "farcaster", "username": "alice" },
-      { "type": "twitter", "username": "quidli" }
-    ]
-  }'
-```
+<Tabs syncKey="chain">
+  <TabItem label="Solana">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 1399811149,
+        "idempotencyKey": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "tokenContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "amountInWeiPerRecipient": "1000000",
+        "trustFilter": {
+          "mode": "skip",
+          "context": "team:quidli"
+        },
+        "memo": "Merged PR #42: fix retry backoff",
+        "referenceUrl": "https://github.com/org/repo/pull/42",
+        "recipients": [
+          { "type": "github", "username": "alice" },
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+  <TabItem label="EVM (Base)">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 8453,
+        "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+        "tokenContract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amountInWeiPerRecipient": "1000000",
+        "trustFilter": {
+          "mode": "skip",
+          "context": "team:quidli"
+        },
+        "memo": "Merged PR #42: fix retry backoff",
+        "referenceUrl": "https://github.com/org/repo/pull/42",
+        "recipients": [
+          { "type": "farcaster", "username": "alice" },
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+</Tabs>
 
 ### Example: send a native token
 
 Omit `tokenContract` (or set it to `null`) to send the chain's native gas currency:
 
-```bash
-curl -X POST https://api.connect.quid.li/drop \
-  -H "Content-Type: application/json" \
-  -H "x-api-key: $CONNECT_API_KEY" \
-  -d '{
-    "chainId": 1399811149,
-    "idempotencyKey": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
-    "tokenContract": null,
-    "amountInWeiPerRecipient": "10000000",
-    "recipients": [
-      { "type": "twitter", "username": "quidli" }
-    ]
-  }'
-```
+<Tabs syncKey="chain">
+  <TabItem label="Solana (SOL)">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 1399811149,
+        "idempotencyKey": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "tokenContract": null,
+        "amountInWeiPerRecipient": "10000000",
+        "recipients": [
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+  <TabItem label="EVM (ETH on Base)">
+    ```bash
+    curl -X POST https://api.connect.quid.li/drop \
+      -H "Content-Type: application/json" \
+      -H "x-api-key: $CONNECT_API_KEY" \
+      -d '{
+        "chainId": 8453,
+        "idempotencyKey": "550e8400-e29b-41d4-a716-446655440000",
+        "tokenContract": null,
+        "amountInWeiPerRecipient": "1000000000000000",
+        "recipients": [
+          { "type": "twitter", "username": "quidli" }
+        ]
+      }'
+    ```
+  </TabItem>
+</Tabs>
 
 ## Platform & token rules
 
 - **Native tokens:** Omit `tokenContract` or set it to `null`. Never pass the zero address (`0x000...000`).
-- **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as ENS (`.eth`), Basenames (`.base.eth`), and Solana Name Service (`.sns`) names. You can mix raw addresses and onchain names in the same `wallet` batch (use `.eth`/`.base.eth` on EVM chains and `.sns` on Solana `1399811149`).
+- **Wallet addresses & onchain names:** `type: "wallet"` accepts raw EVM (`0x...`) or Solana (base58) addresses as well as ENS (`.eth`), Basenames (`.base.eth`), and Solana Name Service (`.sol` / `.sns`) names. You can mix raw addresses and onchain names in the same `wallet` batch (use `.eth`/`.base.eth` on EVM chains and `.sol`/`.sns` on Solana `1399811149`).
 - **LinkedIn & Slack recipients:** Not accepted directly as social recipients on `/drop`. Resolve them with `connect_lookup` first, then send using `type: "wallet"` with `ethWalletAddress` (EVM) or `solWalletAddress` (Solana). Do not mix `wallet` and social recipient types in a single call.
 - **NFTs (`erc721` / `erc1155`):** Set `tokenStandard`, `tokenContract`, and `tokenId` on each recipient (plus `tokenAmount` for `erc1155`). Do not pass `amountInWeiPerRecipient`.
 - **Solana (`1399811149`):**
@@ -82,31 +131,62 @@ curl -X POST https://api.connect.quid.li/drop \
 
 To pay merged pull request authors automatically from CI without putting private keys in repository secrets, use [Quidli/connect-payout-action@v1](https://github.com/Quidli/connect-payout-action):
 
-```yaml
-name: PR Payout
+<Tabs syncKey="chain">
+  <TabItem label="Solana">
+    ```yaml
+    name: PR Payout
 
-on:
-  pull_request_target:
-    types: [closed]
+    on:
+      pull_request_target:
+        types: [closed]
 
-permissions:
-  pull-requests: write
-  issues: read
+    permissions:
+      pull-requests: write
+      issues: read
 
-jobs:
-  payout:
-    if: github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Quidli/connect-payout-action@v1
-        with:
-          quidli-api-key: ${{ secrets.QUIDLI_CONNECT_API_KEY }}
-          chain-id: '8453' # Base (or 1399811149 for Solana, 42161 for Arbitrum, etc.)
-          token-contract: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913' # omit for native token
-          token-decimals: '6'
-          token-symbol: 'USDC'
-          max-payout: '50'
-```
+    jobs:
+      payout:
+        if: github.event.pull_request.merged == true
+        runs-on: ubuntu-latest
+        steps:
+          - uses: Quidli/connect-payout-action@v1
+            with:
+              quidli-api-key: ${{ secrets.QUIDLI_CONNECT_API_KEY }}
+              chain-id: '1399811149' # Solana mainnet
+              token-contract: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' # omit for native SOL
+              token-decimals: '6'
+              token-symbol: 'USDC'
+              max-payout: '50'
+    ```
+  </TabItem>
+  <TabItem label="EVM (Base)">
+    ```yaml
+    name: PR Payout
+
+    on:
+      pull_request_target:
+        types: [closed]
+
+    permissions:
+      pull-requests: write
+      issues: read
+
+    jobs:
+      payout:
+        if: github.event.pull_request.merged == true
+        runs-on: ubuntu-latest
+        steps:
+          - uses: Quidli/connect-payout-action@v1
+            with:
+              quidli-api-key: ${{ secrets.QUIDLI_CONNECT_API_KEY }}
+              chain-id: '8453' # Base (or 42161 for Arbitrum, 10 for OP Mainnet, etc.)
+              token-contract: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913' # omit for native token
+              token-decimals: '6'
+              token-symbol: 'USDC'
+              max-payout: '50'
+    ```
+  </TabItem>
+</Tabs>
 
 - Resolves the PR author's stable GitHub account ID (`pr.user.id`), derives a deterministic UUIDv5 `idempotencyKey` per PR so re-runs cannot double-pay, and attaches the PR title as `memo` and PR URL as `referenceUrl`.
 - Label a PR `payout:10` (or `payout:0.01`) and merge it to send the payout and post the onchain receipt as a PR comment.
