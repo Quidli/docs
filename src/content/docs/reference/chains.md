@@ -3,9 +3,15 @@ title: Supported Chains
 description: Query live chain support and token standards across 12 mainnet chains.
 ---
 
-Quidli Connect supports **12 mainnet chains** across EVM and Solana for handle resolution, wallet notifications, and automated payouts (native tokens, ERC-20, SPL, ERC-721, and ERC-1155).
+Quidli Connect supports **12 mainnet chains** across **Solana** and **11 EVM chains** for handle resolution, wallet notifications, and automated payouts (native tokens, SPL, ERC-20, ERC-721, and ERC-1155).
 
-## Mainnet chains
+## Solana
+
+| Chain | Chain ID | CAIP-2 | Native token |
+| :--- | :--- | :--- | :--- |
+| Solana | `1399811149` | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` | SOL |
+
+## EVM chains
 
 | Chain | Chain ID | Native token |
 | :--- | :--- | :--- |
@@ -20,7 +26,6 @@ Quidli Connect supports **12 mainnet chains** across EVM and Solana for handle r
 | Arbitrum One | `42161` | ETH |
 | Celo | `42220` | CELO |
 | Avalanche | `43114` | AVAX |
-| Solana | `1399811149` | SOL |
 
 World Chain Sepolia (`4801`) is also available as a testnet.
 

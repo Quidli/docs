@@ -17,12 +17,12 @@ If someone is paid on a handle that has not signed up on Connect yet:
 
 ## Personal wallets vs. Agent wallet
 
-Connect separates where you receive payouts from what your agents spend (on Solana, see the note under Agent wallet):
+Connect separates where you receive payouts from what your agents spend on both EVM and Solana:
 
-- **Personal wallets (built-in EVM and Solana):** Built-in wallets created for you by default so you can receive payouts immediately. You can also connect your own external wallets (MetaMask, Phantom, hardware wallets) and set any wallet as your default.
+- **Personal wallets (built-in EVM and Solana):** Built-in wallets created for you by default so you can receive payouts immediately. You can also connect your own external wallets (MetaMask, Phantom, Solflare, Backpack, hardware wallets) and set any wallet as your default.
 - **Per-handle routing:** Every linked handle pays into your default wallet unless you choose a different EVM or Solana wallet for that handle on the **Socials** page.
-- **Agent wallet:** The wallet your agents pay from through the Connect API or MCP, managed on the [Agents page](https://connect.quidli.xyz/agents). Agents send from it only when **Payments** is on, or through **Onchain rules** you set. On EVM it is separate from your Personal wallet. On Solana your Personal and Agent wallet are the same address, so with Payments on, agents can spend what lands there.
-- **Onchain rules (optional):** EIP-7702 delegations on the Agent wallet that the chain itself enforces. They are needed on chains that Payments does not cover. See [Onchain Rules](/guides/onchain-rules/).
+- **Agent wallet:** The dedicated EVM and Solana wallets your agents pay from through the Connect API or MCP, managed on the [Agents page](https://connect.quidli.xyz/agents). Agents send from it only when **Payments** is on, or through **Onchain rules** you set. Both addresses are separate from your Personal wallets, and you can export either key anytime from the Agents page. Legacy accounts that turned on Solana Payments before dedicated Solana Agent wallets shipped can click **Separate wallet** on the Agents page to migrate without interrupting existing setups.
+- **Onchain rules (optional):** EIP-7702 delegations on the EVM Agent wallet that the chain itself enforces. They are needed on EVM chains that Payments does not cover. See [Onchain Rules](/guides/onchain-rules/).
 
 ## Free companion interface (`wallet.quidli.xyz`)
 
