@@ -1,9 +1,9 @@
 ---
 title: Supported Chains
-description: Query live chain support and token standards across 12 mainnet chains.
+description: Query live chain support and token standards across 13 mainnet chains.
 ---
 
-Quidli Connect supports **12 mainnet chains** across **Solana** and **11 EVM chains** for handle resolution, wallet notifications, and automated payouts (native tokens, SPL, ERC-20, ERC-721, and ERC-1155).
+Quidli Connect supports **13 mainnet chains** across **Solana** and **12 EVM chains** for handle resolution and automated payouts (native tokens, SPL, ERC-20, TIP-20, ERC-721, and ERC-1155).
 
 ## Solana
 
@@ -20,6 +20,7 @@ Quidli Connect supports **12 mainnet chains** across **Solana** and **11 EVM cha
 | Polygon | `137` | POL |
 | Monad | `143` | MON |
 | World Chain | `480` | ETH |
+| Tempo | `4217` | TIP-20 (USD) |
 | Robinhood Chain | `4663` | ETH |
 | Arc | `5042` | USDC |
 | Base | `8453` | ETH |
@@ -41,4 +42,5 @@ curl https://api.connect.quid.li/chains
 
 - **Solana (`1399811149`):** Supports native SOL and standard SPL tokens (not Token-2022). Unfunded recipient accounts require rent-exempt minimums (`>= 890880` lamports for SOL; ~`0.002039` SOL per new ATA for SPL drops).
 - **Arc (`5042`):** Native gas token is USDC (18 decimals). Omit `tokenContract` to send native USDC.
+- **Tempo (`4217`):** No native gas token; gas is paid directly from the sent TIP-20 stablecoin (`OUSD`, `USDC.e`, or `USDT0`, 6 decimals). Always pass `tokenContract`. NFT (`erc721` / `erc1155`) payouts are not supported on Tempo.
 - **EVM chains:** Native gas token transfers omit `tokenContract` (or pass `null`). ERC-20 and NFT (`erc721` / `erc1155`) transfers pass the token contract address.

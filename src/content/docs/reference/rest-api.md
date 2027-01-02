@@ -24,17 +24,17 @@ curl https://api.connect.quid.li/account/me \
 
 Create, scope, or rotate your keys anytime at [connect.quidli.xyz/developers](https://connect.quidli.xyz/developers).
 
-### Auth tiers and x402 pay-per-request
+### Auth tiers and pay-per-request (x402 & MPP)
 
 | Tier | Routes | Auth |
 | :--- | :--- | :--- |
 | **Public** | `GET /chains`, `GET /price` | None |
-| **API key or x402** | `POST /lookup`, `POST /lookup/exposed`, `/scores/*`, `POST /trust/check`, `GET /trust/graph/*` | Valid `x-api-key` skips payment; when x402 pricing is enabled and no valid key is sent, the route accepts x402 USDC payment on Base (`8453`) |
-| **API key** | `GET /account/me`, `GET /drop/balance` | `x-api-key` required (no x402) |
-| **API key or Privy Bearer** | `POST /drop`, `GET /drop/:id`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required via `x-api-key` or Privy Bearer token (no x402). `GET /drop/:id` is scoped to the creating API key, wallet owner, or authorized Approver. |
+| **API key, x402, or MPP** | `POST /lookup`, `/scores/*`, `POST /trust/check`, `GET /trust/graph/*` | Valid `x-api-key` skips payment; without a key, routes return HTTP `402` accepting either **x402** (Base USDC) or **MPP** (Tempo `4217` `OUSD` / `USDC.e` `charge`, e.g. via `tempo request`). (`POST /lookup/exposed` accepts API key or x402.) |
+| **API key** | `GET /account/me`, `GET /drop/balance` | `x-api-key` required (no x402 or MPP) |
+| **API key or Privy Bearer** | `POST /drop`, `GET /drop/:id`, `POST /trust`, `POST /trust/revoke`, `DELETE /trust/:uid` | Account identity required via `x-api-key` or Privy Bearer token (no x402 or MPP). `GET /drop/:id` is scoped to the creating API key, wallet owner, or authorized Approver. |
 | **Privy Bearer (web app)** | `GET /drop/history`, `GET /drop/approvals`, `POST /drop/:id/approve`, `POST /drop/:id/reject`, `/drop/approvers*`, `POST /drop/alerts/test`, `/user/api-keys*`, `/delegations*` | Privy session auth only (API keys cannot approve payouts or modify their own rules) |
 
-To pay per request with a local wallet over stdio MCP, configure `EVM_PRIVATE_KEY` and `CONNECT_X402_EVM_NETWORK` as shown in [Local stdio & x402](/guides/mcp/#local-stdio--x402-quidliconnect-mcp) or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme).
+To pay per request with a local wallet over stdio MCP (x402), configure `EVM_PRIVATE_KEY` and `CONNECT_X402_EVM_NETWORK` as shown in [Local stdio & x402](/guides/mcp/#local-stdio--x402-quidliconnect-mcp) or [`@quidli/connect-mcp`](https://github.com/Quidli/connect-mcp#readme). To pay per request over MPP on Tempo (`4217`), use any MPP client such as `tempo request`.
 
 ## Interactive OpenAPI Explorer
 
@@ -49,7 +49,7 @@ Browse every route, request schema, and response model in the live OpenAPI explo
 | :--- | :--- |
 | **Resolution** | Resolve social handles (`twitter`, `github`, `twitch`, `telegram`, `discord`, `farcaster`, `bluesky` for any ATProto handle or `did:plc`, `lens`, `linkedin`, `email`, `phone`, `slack`) and onchain names (`wallet` with `.eth`, `.base.eth`, `.sns`) to EVM and Solana wallets. |
 | **Social reputation** | Fetch reputation signals by username, by social account, or in batch. |
-| **Payouts (`/drop`)** | Check Agent wallet balances (`GET /drop/balance`), send native tokens, ERC-20s, SPL tokens, or NFTs (`POST /drop`, with optional `memo` and `referenceUrl`), poll payout status (`GET /drop/:id`), and review pending approvals (`GET /drop/approvals`, `POST /drop/:id/approve`, `POST /drop/:id/reject`). |
+| **Payouts (`/drop`)** | Check Agent wallet balances (`GET /drop/balance`), send native tokens, ERC-20s, TIP-20s (Tempo), SPL tokens, or NFTs (`POST /drop`, with optional `memo` and `referenceUrl`), poll payout status (`GET /drop/:id`), and review pending approvals (`GET /drop/approvals`, `POST /drop/:id/approve`, `POST /drop/:id/reject`). |
 | **Onchain rules** | Configure EIP-7702 delegations on your Agent wallet at [connect.quidli.xyz/agents](https://connect.quidli.xyz/agents#onchain-rules), then pass `delegationId` on `POST /drop`. |
 | **Trust graph** | Check, list, create, and revoke onchain EAS trust attestations. |
-| **Chains & prices** | Query supported chains (`GET /chains`) and x402 reference prices (`GET /price`). |
+| **Chains & prices** | Query supported chains (`GET /chains`) and x402 / MPP reference prices (`GET /price`). |

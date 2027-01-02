@@ -3,7 +3,7 @@ title: MCP Server
 description: Connect AI agents to Quidli Connect over remote HTTP MCP or local stdio.
 ---
 
-Quidli Connect ships an official Model Context Protocol (MCP) server so AI agents can resolve handles, check social reputation, inspect balances, and send payouts across 12 chains.
+Quidli Connect ships an official Model Context Protocol (MCP) server so AI agents can resolve handles, check social reputation, inspect balances, and send payouts across 13 chains.
 
 ## Remote HTTP MCP (recommended)
 
