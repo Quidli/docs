@@ -13,7 +13,7 @@ Available on both `https://mcp.connect.quid.li` and the dedicated read-only endp
 | Tool | Purpose |
 | :--- | :--- |
 | `connect_get_chains` | List supported mainnet chains, chain IDs, and enabled features. |
-| `connect_get_price` | List x402 reference prices for lookup and social reputation endpoints. |
+| `connect_get_price` | List x402 and MPP reference prices for lookup and social reputation endpoints. |
 | `connect_lookup_exposed` | Read-only lookup of publicly exposed profiles without provisioning wallets. |
 | `connect_scores_by_username` | Fetch social reputation signals for a Quidli username. |
 | `connect_scores_by_account` | Fetch social reputation signals for a specific social handle or ID. |
@@ -23,7 +23,7 @@ Available on both `https://mcp.connect.quid.li` and the dedicated read-only endp
 
 ## Payout lookup (provisions wallets)
 
-Available on `https://mcp.connect.quid.li` and local stdio (`x-api-key` recommended; works keyless under the shared anonymous quota or via x402). Excluded from `https://mcp.connect.quid.li/read` because it provisions a wallet when a handle does not have one yet. See [Handle Resolution](/guides/handle-resolution/).
+Available on `https://mcp.connect.quid.li` and local stdio (`x-api-key` recommended; works keyless under the shared anonymous quota, or pay per call over x402 / MPP on REST). Excluded from `https://mcp.connect.quid.li/read` because it provisions a wallet when a handle does not have one yet. See [Handle Resolution](/guides/handle-resolution/).
 
 | Tool | Purpose |
 | :--- | :--- |
@@ -37,7 +37,7 @@ Available on `https://mcp.connect.quid.li` and local stdio. Require `x-api-key` 
 | :--- | :--- |
 | `connect_me` | Return the authenticated Connect account, linked handles, and wallets. |
 | `connect_drop_balance` | Check token and native gas balances on your Agent wallet for a given `chainId`. |
-| `connect_drop` | Send native tokens, ERC-20s, SPL tokens, or NFTs to social handles, raw wallet addresses, or onchain names (`.eth`, `.base.eth`, `.sns`; supports `trustFilter`, `memo`, `referenceUrl`, and `202 awaiting_approval`). |
+| `connect_drop` | Send native tokens, ERC-20s, TIP-20s (Tempo), SPL tokens, or NFTs to social handles, raw wallet addresses, or onchain names (`.eth`, `.base.eth`, `.sns`; supports `trustFilter`, `memo`, `referenceUrl`, and `202 awaiting_approval`). |
 | `connect_drop_status` | Poll the status and details of a payout created by this API key (including `awaiting_approval`, `rejected`, `transferHash`, and `rejectionReason`). |
 | `connect_trust_create` | Create an onchain EAS trust attestation on Base (requires Base ETH gas). |
 | `connect_trust_revoke` | Revoke an existing onchain EAS trust attestation on Base. |

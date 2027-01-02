@@ -1,6 +1,6 @@
 # Quidli Connect
 
-> Open agentic payments built on social identity. Resolve any social handle (X, GitHub, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, phone) or onchain name (ENS `.eth`, Basenames `.base.eth`, Solana `.sol` / `.sns`) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs, and send any token (native, ERC-20, SPL) or NFT (ERC-721, ERC-1155) across 12 chains under scoped Limits and Onchain rules.
+> Open agentic payments built on social identity. Resolve any social handle (X, GitHub, Twitch, Telegram, Discord, Farcaster, ATProto / Bluesky or any PDS, Lens, LinkedIn, Slack, email, phone) or onchain name (ENS `.eth`, Basenames `.base.eth`, Solana `.sns`) to an EVM or Solana wallet with no recipient signup, verify social reputation and EAS trust graphs, and send any token (native, ERC-20, TIP-20, SPL) or NFT (ERC-721, ERC-1155) across 13 chains under scoped Limits and Onchain rules.
 
 ## URLs
 - Docs: https://docs.quidli.xyz
@@ -32,5 +32,5 @@
 - Use `connect_lookup_exposed` for passive inspection; use `connect_lookup` only when payout addresses are needed.
 - Always call `connect_drop_balance` before `connect_drop`, and pass a fresh UUID as `idempotencyKey`. Optional `memo` and `referenceUrl` record payout context for activity logs and team alerts.
 - When `connect_drop` returns `202` with `status: "awaiting_approval"` (above the key's `autoApproveMax` threshold), poll `connect_drop_status` with the returned `id` instead of retrying with a new `idempotencyKey`.
-- Omit `tokenContract` (or set to `null`) for native token transfers; never pass the zero address.
+- Omit `tokenContract` (or set to `null`) for native token transfers; never pass the zero address. On Tempo (`4217`), there is no native gas token: always pass a TIP-20 `tokenContract` (`OUSD`, `USDC.e`, or `USDT0`, 6 decimals; gas is paid in that token; NFTs are not supported).
 - Resolve `linkedin` and `slack` handles via `connect_lookup` first, then send via `type: "wallet"`.

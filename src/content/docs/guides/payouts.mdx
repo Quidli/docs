@@ -1,6 +1,6 @@
 ---
 title: Payments & Agent Wallet
-description: Send native tokens, ERC-20s, SPL tokens, or NFTs to any handle across 12 chains.
+description: Send native tokens, ERC-20s, TIP-20s, SPL tokens, or NFTs to any handle across 13 chains.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -119,6 +119,7 @@ Omit `tokenContract` (or set it to `null`) to send the chain's native gas curren
   - Native SOL drops to unfunded accounts require at least `890880` lamports plus ~`5000` lamports fee.
   - SPL token drops require ~`2039280` lamports (~`0.002039` SOL) per recipient needing a new Associated Token Account (ATA). Token-2022 is not supported.
 - **Arc (`5042`):** Native gas and currency is USDC (18 decimals). Omit `tokenContract` to send native USDC.
+- **Tempo (`4217`):** No native gas token; gas is paid directly from the sent TIP-20 stablecoin (`OUSD`, `USDC.e`, or `USDT0`, 6 decimals). Always pass `tokenContract` (NFT payouts are not supported on Tempo).
 
 ## Approvals, pause controls, and team alerts
 
